@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" href="icons/logo.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://js.puter.com/v2/"></script>
 <script>try{var t=localStorage.getItem("asaplimo_theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <script>if(location.protocol==="http:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);if(/\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"").replace(/\.html$/,"")+location.search+location.hash);</script>
@@ -1631,12 +1632,44 @@ window.addEventListener("drop",e=>{
 function clearImg(){img=null;$("chip").hidden=true}
 $("chipx").onclick=()=>{clearImg();upd()};
 
+function puterText(res){
+  if(typeof res==="string")return res;
+  const c=res&&res.message&&res.message.content;
+  if(typeof c==="string")return c;
+  if(Array.isArray(c))return c.map(p=>p&&p.text?p.text:"").join("");
+  return res&&res.text?res.text:"";
+}
+async function runPuter(text,sent){
+  const prep=await api("/api/puter-prepare",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,conversationId:convId,language:mode==="code"?lang:""})});
+  if(!prep.ok)return prep;
+  const p=await prep.json();
+  const pm=cur.slice(6);
+  let res;
+  if(sent){
+    res=await puter.ai.chat(p.system+"\n\n"+text,"data:"+sent.mimeType+";base64,"+sent.data,{model:pm});
+  }else{
+    const msgs=[{role:"system",content:p.system}].concat(p.messages,[{role:"user",content:text}]);
+    res=await puter.ai.chat(msgs,{model:pm});
+  }
+  const reply=puterText(res);
+  return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,message:text,reply:reply||"No response.",thinking:null,hadImage:!!sent,conversationId:convId})});
+}
 async function send(){
   if(ended)return;
   if(limited){showLimit();return}
   if(mode==="learn"&&!topic){$("lang-panel").hidden=false;return}
   let text=inp.value.trim();
   if((!text&&!img&&!pend.length)||busy)return;
+  const usePuter=typeof cur==="string"&&cur.indexOf("puter:")===0;
+  if(usePuter){
+    try{
+      if(typeof puter==="undefined")throw new Error("puter_missing");
+      if(!puter.auth.isSignedIn())await puter.auth.signIn();
+    }catch(e){
+      add("assistant","Puter sign-in is required to use this model.");
+      return;
+    }
+  }
   if(text.split("\n").length>LONG)text="<pasted_text>\n"+text+"\n</pasted_text>";
   pend.forEach(p=>{text+=(text?"\n\n":"")+"<pasted_text>\n"+p.text+"\n</pasted_text>"});
   busy=true;
@@ -1651,9 +1684,14 @@ async function send(){
       const r=await api("/api/conversations",{method:"POST",headers:JSONH,body:JSON.stringify({mode,topic:mode==="learn"?topic:""})});
       convId=(await r.json()).id;
     }
-    const body={message:text||"Describe this image.",conversationId:convId,language:mode==="code"?lang:"",think:think};
-    if(sent)body.image=sent;
-    const r=await api("/api/chat",{method:"POST",headers:JSONH,body:JSON.stringify(body)});
+    let r;
+    if(usePuter){
+      r=await runPuter(text||"Describe this image.",sent);
+    }else{
+      const body={message:text||"Describe this image.",conversationId:convId,language:mode==="code"?lang:"",think:think};
+      if(sent)body.image=sent;
+      r=await api("/api/chat",{method:"POST",headers:JSONH,body:JSON.stringify(body)});
+    }
     t.remove();
     if(r.status===429){
       const d=await r.json().catch(()=>({}));
@@ -1678,7 +1716,10 @@ async function send(){
     const dcs=am.querySelectorAll(".dcard");
     if(dcs.length&&!matchMedia("(max-width:760px)").matches)openViewer(+dcs[dcs.length-1].dataset.doc);
     loadConvs();
-  }catch(e){t.remove();add("assistant","Could not reach the server.")}
+  }catch(e){
+    t.remove();
+    add("assistant",usePuter?"The Puter model failed to respond. Please try again.":"Could not reach the server.");
+  }
   finally{busy=false;upd();if(!limited&&!ended)inp.focus()}
 }
 
