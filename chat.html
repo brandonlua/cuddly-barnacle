@@ -224,6 +224,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 .mrow{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px}
 .mrow.on{font-weight:600}
 .mi{width:18px;height:18px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#fff}
+.mtag{margin-left:auto;padding:1px 8px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:400;line-height:1.5;color:var(--faint);white-space:nowrap}
 #chip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);padding:0 6px 8px}
 #ended{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 6px 8px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--dim);font-size:13.5px}
 .formwrap{position:relative}
@@ -1071,6 +1072,8 @@ function buildTopicGrid(){
   });
 }
 function pickTopic(t){
+  // Learn is handled by learn.js (Duolingo-style lessons, Premium only)
+  if(window.Learn){Learn.pick(t);return}
   if(t===topic&&convId)return;
   startLearn(t);
 }
@@ -1092,6 +1095,7 @@ function paintMode(){
   paintPicker();
   greet();
   paintInput();
+  if(window.Learn)Learn.sync(mode);
 }
 function setMode(m){
   if(m===mode)return;
@@ -1107,7 +1111,7 @@ $("lang").onclick=e=>{e.stopPropagation();$("lang-panel").hidden=!$("lang-panel"
 
 function reset(){
   convId=null;
-  if(mode==="learn"){topic="";paintPicker();greet();paintInput()}
+  if(mode==="learn"){topic="";paintPicker();greet();paintInput();if(window.Learn)Learn.sync(mode)}
   $("thread").innerHTML="";
   $("hello").hidden=false;
   setEnded(false);
@@ -1389,6 +1393,7 @@ function applyMe(){
   $("paid").hidden=!premium;
   greet();
   applyUsage();
+  if(window.Learn&&mode==="learn")Learn.sync(mode);
   if(!me.age)showAge();
 }
 async function refreshMe(){
@@ -1494,9 +1499,8 @@ async function loadModels(){
   models.forEach(x=>{
     const b=document.createElement("button");
     b.type="button";
+    b.dataset.id=x.id;
     b.className="mrow"+(x.id===cur?" on":"");
-    const n=document.createElement("span");
-    n.textContent=x.label+(x.cost>1?" \u00b7 "+x.cost+"x usage":"");
     if(MICONS[x.maker]){
       const ic=document.createElement("img");
       ic.className="mi";
@@ -1504,7 +1508,15 @@ async function loadModels(){
       iconFor(ic,x.maker);
       b.appendChild(ic);
     }
+    const n=document.createElement("span");
+    n.textContent=x.label+(x.cost>1?" \u00b7 "+x.cost+"x usage":"");
     b.appendChild(n);
+    if(x.premium&&!premium){
+      const t=document.createElement("span");
+      t.className="mtag";
+      t.textContent="Premium";
+      b.appendChild(t);
+    }
     b.onclick=async()=>{
       $("model-panel").hidden=true;
       if(x.locked){openSettings("billing");return}
@@ -1708,6 +1720,11 @@ async function send(){
       else add("assistant","Something went wrong. Please try again.");
       return;
     }
+    if(r.status===402){
+      um.remove();
+      add("assistant","That model is Premium. Pick a free model or unlock Premium in Tokens.");
+      return;
+    }
     if(!r.ok){const ed=await r.json().catch(()=>({}));add("assistant","Something went wrong."+(ed.detail?"\n\n"+ed.detail:(ed.error?"\n\n"+ed.error:"")));return}
     const d=await r.json();
     if(d.usage){me.usage=d.usage;applyUsage()}
@@ -1743,5 +1760,6 @@ async function init(){
 }
 init();
 </script>
+<script src="learn.js"></script>
 </body>
 </html>
