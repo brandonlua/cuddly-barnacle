@@ -225,6 +225,13 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 .mrow.on{font-weight:600}
 .mi{width:18px;height:18px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#fff}
 .mtag{margin-left:auto;padding:1px 8px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:400;line-height:1.5;color:var(--faint);white-space:nowrap}
+.mtag.warn{color:#e8a13c;border-color:rgba(232,161,60,.45)}
+.mrow.effrow{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;justify-content:space-between}
+#effort-panel{position:absolute;bottom:100%;right:272px;width:250px;margin-bottom:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:11}
+.efd{padding:8px 10px 6px;color:var(--faint);font-size:12.5px;line-height:1.45}
+.efr .mtag{margin-left:0}
+.efk{margin-left:auto;color:var(--accent);font-weight:600}
+@media(max-width:760px){#effort-panel{right:0;width:min(250px,calc(100vw - 32px))}}
 #chip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);padding:0 6px 8px}
 #ended{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 6px 8px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--dim);font-size:13.5px}
 .formwrap{position:relative}
@@ -416,7 +423,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
         </div>
         <div class="foot">
           <div class="note">asaplimo is AI and can make mistakes. Please double-check responses.</div>
-          <div class="mwrap"><button type="button" id="model-btn"><img class="mi" id="micon" alt="" hidden><span id="mname">Model</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="model-panel" hidden></div></div>
+          <div class="mwrap"><button type="button" id="model-btn"><img class="mi" id="micon" alt="" hidden><span id="mname">Model</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="model-panel" hidden></div><div id="effort-panel" hidden></div></div>
         </div>
       </div>
     </section>
@@ -568,7 +575,7 @@ const LANGS=["Auto-detect","JavaScript","TypeScript","Python","HTML & CSS","Java
 const TOPICS=["Java","C++","C","C#","Python","JavaScript","TypeScript","Rust","Go","Kotlin","Lua","SQL","HTML & CSS"];
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DOWS=["Mo","Tu","We","Th","Fr","Sa","Su"];
-const MICONS={Google:"icons/IOS_Google_icon.png",OpenAI:"icons/OpenAI-Emblem.png"};
+const MICONS={Google:"icons/IOS_Google_icon.png",OpenAI:"icons/OpenAI-Emblem.png",Anthropic:"icons/claude-ai-circle-icon-on-a-transparent-background-free-png.png",Quando:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%234f5fe0'/><g fill='none' stroke='white' stroke-width='3.5'><circle cx='26' cy='28' r='11'/><circle cx='38' cy='28' r='11'/><circle cx='32' cy='38' r='11'/></g></svg>"};
 const RAW="https://raw.githubusercontent.com/brandonlua/cuddly-barnacle/main/";
 function iconFor(el,maker){
   const p=MICONS[maker];
@@ -1072,7 +1079,6 @@ function buildTopicGrid(){
   });
 }
 function pickTopic(t){
-  // Learn is handled by learn.js (Duolingo-style lessons, Premium only)
   if(window.Learn){Learn.pick(t);return}
   if(t===topic&&convId)return;
   startLearn(t);
@@ -1338,13 +1344,14 @@ document.addEventListener("keydown",e=>{
   $("settings").hidden=true;
   $("limit").hidden=true;
   $("model-panel").hidden=true;
+  $("effort-panel").hidden=true;
   $("lang-panel").hidden=true;
   $("plus-menu").hidden=true;
   $("pmenu").hidden=true;
   if(!$("panel").hidden)closePanel();
 });
 document.addEventListener("click",e=>{
-  if(!e.target.closest(".mwrap"))$("model-panel").hidden=true;
+  if(!e.target.closest(".mwrap")){$("model-panel").hidden=true;$("effort-panel").hidden=true}
   if(!e.target.closest(".lwrap"))$("lang-panel").hidden=true;
   if(!e.target.closest("#plus-menu"))$("plus-menu").hidden=true;
   if(!e.target.closest(".psplit"))$("pmenu").hidden=true;
@@ -1489,13 +1496,43 @@ function pollTokens(){
   },2500);
 }
 
+const EFFORTS=[["low","Low"],["medium","Medium"],["high","High"],["extra","Extra"],["max","Max"]];
+let effort="medium";
+try{const e=localStorage.getItem("asaplimo_effort");if(EFFORTS.some(x=>x[0]===e))effort=e}catch(e){}
+const effortLabel=()=>(EFFORTS.find(x=>x[0]===effort)||EFFORTS[1])[1];
+function paintEffort(){
+  const p=$("effort-panel");
+  p.innerHTML="";
+  const d=document.createElement("div");
+  d.className="efd";
+  d.textContent="Higher effort means more models work together on your answer, but it takes longer.";
+  p.appendChild(d);
+  EFFORTS.forEach(([id,label])=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="mrow efr";
+    const n=document.createElement("span");
+    n.textContent=label;
+    b.appendChild(n);
+    if(id==="medium"){const t=document.createElement("span");t.className="mtag";t.textContent="Recommended";b.appendChild(t)}
+    if(id==="max"){const t=document.createElement("span");t.className="mtag warn";t.textContent="Slowest";b.appendChild(t)}
+    if(id===effort){const k=document.createElement("span");k.className="efk";k.textContent="\u2713";b.appendChild(k)}
+    b.onclick=()=>{
+      effort=id;
+      try{localStorage.setItem("asaplimo_effort",id)}catch(e){}
+      loadModels();
+    };
+    p.appendChild(b);
+  });
+}
 async function loadModels(){
   const r=await api("/api/models"),d=await r.json();
   models=d.models||[];cur=d.current;
   const m=models.find(x=>x.id===cur);
-  $("mname").textContent=m?m.label:"Model";
+  $("mname").textContent=m?m.label+(cur==="quando-0.2"?" \u00b7 "+effortLabel():""):"Model";
   iconFor($("micon"),m&&m.maker);
-  $("model-panel").innerHTML="";
+  const panel=$("model-panel");
+  panel.innerHTML="";
   models.forEach(x=>{
     const b=document.createElement("button");
     b.type="button";
@@ -1518,15 +1555,39 @@ async function loadModels(){
       b.appendChild(t);
     }
     b.onclick=async()=>{
-      $("model-panel").hidden=true;
+      panel.hidden=true;
       if(x.locked){openSettings("billing");return}
       const s=await api("/api/set-model",{method:"POST",headers:JSONH,body:JSON.stringify({model:x.id})});
-      if(s.ok)loadModels();
+      if(s.ok){
+        await loadModels();
+        if(x.id==="quando-0.2")panel.hidden=false;
+      }
     };
-    $("model-panel").appendChild(b);
+    panel.appendChild(b);
   });
+  if(cur==="quando-0.2"){
+    const er=document.createElement("button");
+    er.type="button";
+    er.className="mrow effrow";
+    const a=document.createElement("span");
+    a.textContent="Effort";
+    const t=document.createElement("span");
+    t.className="mtag";
+    t.textContent=effortLabel()+" \u203a";
+    er.appendChild(a);
+    er.appendChild(t);
+    er.onclick=e=>{
+      e.stopPropagation();
+      const ep=$("effort-panel");
+      paintEffort();
+      ep.hidden=!ep.hidden;
+      if(!ep.hidden&&matchMedia("(max-width:760px)").matches)panel.hidden=true;
+    };
+    panel.appendChild(er);
+  }
+  $("effort-panel").hidden=true;
 }
-$("model-btn").onclick=()=>{$("model-panel").hidden=!$("model-panel").hidden};
+$("model-btn").onclick=()=>{$("model-panel").hidden=!$("model-panel").hidden;$("effort-panel").hidden=true};
 
 const inp=$("in");
 let think=false;
@@ -1666,13 +1727,59 @@ async function runPuter(text,sent){
   const reply=puterText(res);
   return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,message:text,reply:reply||"No response.",thinking:null,hadImage:!!sent,conversationId:convId})});
 }
+const QPLANS={
+  low:{direct:"puter:gpt-5.4-nano"},
+  medium:{direct:"puter:gpt-6-luna"},
+  high:{drafts:["puter:gpt-6-luna","puter:gemini-3.5-flash-lite","srv:gemini-3.5-flash-lite"],synth:"puter:claude-sonnet-4-6"},
+  extra:{drafts:["puter:gpt-6-luna","puter:claude-sonnet-4-6","puter:gemini-3.5-flash-lite","srv:gemini-3.5-flash-lite","srv:openai/gpt-oss-120b"],synth:"puter:claude-opus-4-8"},
+  max:{drafts:["puter:gpt-5.4-nano","puter:gpt-6-luna","puter:claude-sonnet-4-6","puter:gemini-3.5-flash-lite","srv:gemini-3.5-flash-lite","srv:openai/gpt-oss-120b"],synth:"puter:claude-opus-4-8",review:true}
+};
+function quandoMsgs(p,text){return [{role:"system",content:p.system}].concat(p.messages,[{role:"user",content:text}])}
+async function quandoDraft(id,p,text){
+  if(id.indexOf("srv:")===0){
+    const r=await api("/api/quando-draft",{method:"POST",headers:JSONH,body:JSON.stringify({model:id.slice(4),conversationId:convId,message:text,language:mode==="code"?lang:""})});
+    if(!r.ok)return "";
+    const d=await r.json().catch(()=>({}));
+    return d.reply||"";
+  }
+  return puterText(await puter.ai.chat(quandoMsgs(p,text),{model:id.slice(6)}));
+}
+async function runQuando(text,sent){
+  const plan=sent?{direct:"puter:gemini-3.5-flash-lite"}:(QPLANS[effort]||QPLANS.medium);
+  const fin=plan.direct||plan.synth;
+  const prep=await api("/api/puter-prepare",{method:"POST",headers:JSONH,body:JSON.stringify({model:fin,persona:"quando-0.2",conversationId:convId,language:mode==="code"?lang:""})});
+  if(!prep.ok)return prep;
+  const p=await prep.json();
+  let reply="";
+  if(plan.direct){
+    if(sent)reply=puterText(await puter.ai.chat(p.system+"\n\n"+text,"data:"+sent.mimeType+";base64,"+sent.data,{model:fin.slice(6)}));
+    else reply=puterText(await puter.ai.chat(quandoMsgs(p,text),{model:fin.slice(6)}));
+  }else{
+    const got=await Promise.allSettled(plan.drafts.map(id=>quandoDraft(id,p,text)));
+    const drafts=got.filter(x=>x.status==="fulfilled"&&x.value&&x.value.trim()).map(x=>x.value.trim());
+    if(!drafts.length){
+      reply=puterText(await puter.ai.chat(quandoMsgs(p,text),{model:fin.slice(6)}));
+    }else{
+      const joined=drafts.map((d,i)=>"[DRAFT "+(i+1)+"]\n"+d).join("\n\n");
+      const ask=text+"\n\n---\nInternal drafts written by other assistants for the message above. Combine their best parts, fix any mistakes, and write one final answer in your own voice. Follow all formatting rules. Never mention drafts or other assistants.\n\n"+joined;
+      reply=puterText(await puter.ai.chat(quandoMsgs(p,ask),{model:fin.slice(6)}));
+      if(plan.review&&reply){
+        const chk=text+"\n\n---\nHere is a proposed final answer:\n\n"+reply+"\n\nCheck it carefully for errors, gaps and anything unclear. Output only the corrected final answer, with no mention of this check.";
+        const fixed=puterText(await puter.ai.chat(quandoMsgs(p,chk),{model:fin.slice(6)}));
+        if(fixed)reply=fixed;
+      }
+    }
+  }
+  return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:fin,message:text,reply:reply||"No response.",thinking:null,hadImage:!!sent,conversationId:convId})});
+}
 async function send(){
   if(ended)return;
   if(limited){showLimit();return}
   if(mode==="learn"&&!topic){$("lang-panel").hidden=false;return}
   let text=inp.value.trim();
   if((!text&&!img&&!pend.length)||busy)return;
-  const usePuter=typeof cur==="string"&&cur.indexOf("puter:")===0;
+  const useQuando=cur==="quando-0.2";
+  const usePuter=useQuando||(typeof cur==="string"&&cur.indexOf("puter:")===0);
   if(usePuter){
     try{
       if(typeof puter==="undefined")throw new Error("puter_missing");
@@ -1697,7 +1804,9 @@ async function send(){
       convId=(await r.json()).id;
     }
     let r;
-    if(usePuter){
+    if(useQuando){
+      r=await runQuando(text||"Describe this image.",sent);
+    }else if(usePuter){
       r=await runPuter(text||"Describe this image.",sent);
     }else{
       const body={message:text||"Describe this image.",conversationId:convId,language:mode==="code"?lang:"",think:think};
