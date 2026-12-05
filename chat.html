@@ -1945,7 +1945,7 @@ async function send(){
     loadConvs();
   }catch(e){
     t.remove();
-    add("assistant",usePuter?"The Puter model failed to respond. Please try again.":"Could not reach the server.");
+    add("assistant",usePuter?"limitations have exceeeded wait for a bit.":"Could not reach the server.");
   }
   finally{busy=false;upd();if(!limited&&!ended)inp.focus()}
 }
