@@ -546,12 +546,10 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
           <div class="scard">
             <div class="srow"><div><div class="sl">Token balance</div><small id="plansub"></small></div><span class="tag" id="planname"></span></div>
           </div>
+          <div class="scard">
+            <div class="srow"><div><div class="sl">Subscription</div><small id="subsub"></small></div><button type="button" class="b2" id="gosub"></button></div>
+          </div>
           <div id="payarea">
-            <div class="scard pad">
-              <h4>Premium</h4>
-              <p>Want unlimited messages and premium models? Subscribe on the subscription page.</p>
-              <button type="button" class="b2" id="gosub" style="width:100%">Go to subscription</button>
-            </div>
             <div class="scard pad">
               <h4>Buy tokens</h4>
               <p>Tokens are used after your free usage runs out, so you can keep chatting, coding and learning without waiting. One-time payment, no subscription.</p>
@@ -1457,6 +1455,8 @@ function applyUsage(){
   $("planname").textContent=premium?"Unlimited":tk.toLocaleString()+" tokens";
   $("planname").classList.toggle("pro",premium);
   $("plansub").textContent=premium?"No usage limits":"Used after your free usage runs out";
+  $("gosub").textContent=premium?"View subscription":"Get Premium";
+  $("subsub").textContent=premium?"You have Premium":"Unlimited messages and premium models";
   paintInput();
 }
 function applyMe(){
