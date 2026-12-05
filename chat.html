@@ -189,7 +189,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 .th .chev{width:13px;height:13px;transform:rotate(-90deg);transition:transform .15s}
 .th[open] .chev{transform:none}
 .th[open] summary{color:var(--dim)}
-.th .tb{margin:6px 0 0 12px;padding:2px 0 2px 16px;border-left:2px solid var(--line);max-height:260px;overflow:auto;color:var(--dim);font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
+.th .tb{margin:6px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;max-height:260px;overflow:auto;color:var(--dim);font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
 .th .tb p{margin:0 0 .75em}
 .th .tb p:last-child{margin-bottom:0}
 .srcs{margin-top:14px}
@@ -227,11 +227,29 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 .mtag{margin-left:auto;padding:1px 8px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:400;line-height:1.5;color:var(--faint);white-space:nowrap}
 .mtag.warn{color:#e8a13c;border-color:rgba(232,161,60,.45)}
 .mrow.effrow{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;justify-content:space-between}
-#effort-panel{position:absolute;bottom:100%;right:272px;width:250px;margin-bottom:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:11}
+#effort-panel{position:absolute;bottom:100%;right:210px;width:210px;margin-bottom:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:11}
 .efd{padding:8px 10px 6px;color:var(--faint);font-size:12.5px;line-height:1.45}
 .efr .mtag{margin-left:0}
 .efk{margin-left:auto;color:var(--accent);font-weight:600}
 @media(max-width:760px){#effort-panel{right:0;width:min(250px,calc(100vw - 32px))}}
+#model-panel{min-width:200px;max-height:60vh;overflow:auto;padding:4px}
+#model-panel .mrow{padding:6px 8px;gap:8px;font-size:13px}
+#model-panel .mi{width:16px;height:16px}
+#model-panel .mtag{font-size:10.5px;padding:0 7px}
+.act{margin:0 0 12px}
+.act summary{list-style:none;display:inline-flex;align-items:center;gap:7px;padding:5px 9px 5px 6px;border-radius:9px;cursor:pointer;color:var(--faint);font-size:13.5px;user-select:none}
+.act summary::-webkit-details-marker{display:none}
+.act summary:hover{color:var(--dim);background:var(--hover)}
+.act .chev{width:13px;height:13px;transform:rotate(-90deg);transition:transform .15s}
+.act[open] .chev{transform:none}
+.actb{margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.actb:empty{display:none}
+.actr{display:flex;align-items:center;gap:10px;padding:9px 14px;font-size:13.5px;color:var(--dim);border-bottom:1px solid var(--line)}
+.actr:last-child{border-bottom:0}
+.actd{width:8px;height:8px;border-radius:50%;background:var(--faint);flex-shrink:0}
+.actr.run .actd{background:var(--accent);animation:pulse 1.2s infinite}
+.actr.ok .actd{background:#2f9e44}
+.actr.bad .actd{background:#e5484d}
 #chip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);padding:0 6px 8px}
 #ended{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 6px 8px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--dim);font-size:13.5px}
 .formwrap{position:relative}
@@ -834,7 +852,60 @@ function sourcesEl(raw){
   w.appendChild(l);
   return w;
 }
-function add(role,text,thinking,time,sources){
+function stepsEl(list){
+  const d=document.createElement("details");
+  d.className="act";
+  const s=document.createElement("summary");
+  const t=document.createElement("span");
+  t.textContent="Ran "+list.length+" step"+(list.length===1?"":"s");
+  s.appendChild(t);
+  s.insertAdjacentHTML("beforeend",CHEV);
+  d.appendChild(s);
+  const b=document.createElement("div");
+  b.className="actb";
+  list.forEach(x=>{
+    const r=document.createElement("div");
+    r.className="actr "+(/failed|returned nothing/i.test(x)?"bad":"ok");
+    const i=document.createElement("i");
+    i.className="actd";
+    const sp=document.createElement("span");
+    sp.textContent=x;
+    r.appendChild(i);
+    r.appendChild(sp);
+    b.appendChild(r);
+  });
+  d.appendChild(b);
+  return d;
+}
+function liveSteps(host){
+  host.innerHTML='<details class="act" open><summary><span>Working...</span>'+CHEV+'</summary><div class="actb"></div></details>';
+  const title=host.querySelector("summary span"),box=host.querySelector(".actb");
+  const log=[];
+  return {
+    log,
+    add(text){
+      const idx=log.length;
+      log.push(text);
+      const row=document.createElement("div");
+      row.className="actr run";
+      const i=document.createElement("i");
+      i.className="actd";
+      const sp=document.createElement("span");
+      sp.textContent=text;
+      row.appendChild(i);
+      row.appendChild(sp);
+      box.appendChild(row);
+      $("msgs").scrollTop=$("msgs").scrollHeight;
+      const set=(cls,t)=>{
+        row.className="actr "+cls;
+        if(t){sp.textContent=t;log[idx]=t}
+      };
+      return {done:t=>set("ok",t),fail:t=>set("bad",t)};
+    },
+    finish(){title.textContent="Ran "+log.length+" step"+(log.length===1?"":"s")}
+  };
+}
+function add(role,text,thinking,time,sources,steps){
   $("hello").hidden=true;
   const m=document.createElement("div");
   m.className="m "+role;
@@ -872,6 +943,7 @@ function add(role,text,thinking,time,sources){
     }
     const se=sourcesEl(sources);
     if(se)m.querySelector(".bub").appendChild(se);
+    if(steps&&steps.length){const bb=m.querySelector(".bub");bb.insertBefore(stepsEl(steps),bb.firstChild)}
   }
   $("thread").appendChild(m);
   mountSims(m);
@@ -1277,7 +1349,7 @@ async function openConv(id){
   paintMode();
   closePanel();
   $("thread").innerHTML="";
-  if(c.messages&&c.messages.length)c.messages.forEach(x=>add(x.role,x.text,x.thinking,null,x.sources||x.citations));else $("hello").hidden=false;
+  if(c.messages&&c.messages.length)c.messages.forEach(x=>add(x.role,x.text,x.thinking,null,x.sources||x.citations,x.steps));else $("hello").hidden=false;
   setEnded(c.ended);
   renderList();
 }
@@ -1581,6 +1653,7 @@ async function loadModels(){
       const ep=$("effort-panel");
       paintEffort();
       ep.hidden=!ep.hidden;
+      ep.style.right=matchMedia("(max-width:760px)").matches?"":(panel.offsetWidth+8)+"px";
       if(!ep.hidden&&matchMedia("(max-width:760px)").matches)panel.hidden=true;
     };
     panel.appendChild(er);
@@ -1712,6 +1785,7 @@ function puterText(res){
   if(Array.isArray(c))return c.map(p=>p&&p.text?p.text:"").join("");
   return res&&res.text?res.text:"";
 }
+function puterThink(res){const r=res&&res.message&&res.message.reasoning;return typeof r==="string"&&r.trim()?r:null}
 async function runPuter(text,sent){
   const prep=await api("/api/puter-prepare",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,conversationId:convId,language:mode==="code"?lang:""})});
   if(!prep.ok)return prep;
@@ -1725,7 +1799,7 @@ async function runPuter(text,sent){
     res=await puter.ai.chat(msgs,{model:pm});
   }
   const reply=puterText(res);
-  return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,message:text,reply:reply||"No response.",thinking:null,hadImage:!!sent,conversationId:convId})});
+  return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,message:text,reply:reply||"No response.",thinking:puterThink(res),hadImage:!!sent,conversationId:convId})});
 }
 const QPLANS={
   low:{direct:"puter:gpt-5.4-nano"},
@@ -1735,6 +1809,11 @@ const QPLANS={
   max:{drafts:["puter:gpt-5.4-nano","puter:gpt-6-luna","puter:claude-sonnet-4-6","puter:gemini-3.5-flash-lite","srv:gemini-3.5-flash-lite","srv:openai/gpt-oss-120b"],synth:"puter:claude-opus-4-8",review:true}
 };
 function quandoMsgs(p,text){return [{role:"system",content:p.system}].concat(p.messages,[{role:"user",content:text}])}
+function qname(id){
+  const k=id.indexOf("srv:")===0?id.slice(4):id;
+  const m=models.find(x=>x.id===k);
+  return m?m.label:k;
+}
 async function quandoDraft(id,p,text){
   if(id.indexOf("srv:")===0){
     const r=await api("/api/quando-draft",{method:"POST",headers:JSONH,body:JSON.stringify({model:id.slice(4),conversationId:convId,message:text,language:mode==="code"?lang:""})});
@@ -1744,33 +1823,62 @@ async function quandoDraft(id,p,text){
   }
   return puterText(await puter.ai.chat(quandoMsgs(p,text),{model:id.slice(6)}));
 }
-async function runQuando(text,sent){
+async function runQuando(text,sent,live){
   const plan=sent?{direct:"puter:gemini-3.5-flash-lite"}:(QPLANS[effort]||QPLANS.medium);
   const fin=plan.direct||plan.synth;
+  const s0=live.add("Effort "+effortLabel()+": "+(plan.direct?qname(fin)+" answers alone":plan.drafts.length+" models draft, then "+qname(fin)+" combines them"));
+  s0.done();
   const prep=await api("/api/puter-prepare",{method:"POST",headers:JSONH,body:JSON.stringify({model:fin,persona:"quando-0.2",conversationId:convId,language:mode==="code"?lang:""})});
-  if(!prep.ok)return prep;
+  if(!prep.ok){s0.fail("Could not start");live.finish();return prep}
   const p=await prep.json();
+  const fm=fin.slice(6);
   let reply="";
   if(plan.direct){
-    if(sent)reply=puterText(await puter.ai.chat(p.system+"\n\n"+text,"data:"+sent.mimeType+";base64,"+sent.data,{model:fin.slice(6)}));
-    else reply=puterText(await puter.ai.chat(quandoMsgs(p,text),{model:fin.slice(6)}));
+    const s=live.add(qname(fin)+" is answering");
+    try{
+      if(sent)reply=puterText(await puter.ai.chat(p.system+"\n\n"+text,"data:"+sent.mimeType+";base64,"+sent.data,{model:fm}));
+      else reply=puterText(await puter.ai.chat(quandoMsgs(p,text),{model:fm}));
+      s.done(qname(fin)+" answered");
+    }catch(e){s.fail(qname(fin)+" failed");throw e}
   }else{
-    const got=await Promise.allSettled(plan.drafts.map(id=>quandoDraft(id,p,text)));
-    const drafts=got.filter(x=>x.status==="fulfilled"&&x.value&&x.value.trim()).map(x=>x.value.trim());
+    const got=await Promise.all(plan.drafts.map(async id=>{
+      const s=live.add(qname(id)+" is drafting");
+      try{
+        const v=await quandoDraft(id,p,text);
+        if(!v||!v.trim()){s.fail(qname(id)+" returned nothing");return ""}
+        s.done(qname(id)+" finished a draft");
+        return v.trim();
+      }catch(e){
+        s.fail(qname(id)+" failed");
+        return "";
+      }
+    }));
+    const drafts=got.filter(Boolean);
     if(!drafts.length){
-      reply=puterText(await puter.ai.chat(quandoMsgs(p,text),{model:fin.slice(6)}));
+      const s=live.add(qname(fin)+" is answering on its own");
+      reply=puterText(await puter.ai.chat(quandoMsgs(p,text),{model:fm}));
+      s.done(qname(fin)+" answered");
     }else{
+      const s=live.add("Passing "+drafts.length+" draft"+(drafts.length===1?"":"s")+" to "+qname(fin));
       const joined=drafts.map((d,i)=>"[DRAFT "+(i+1)+"]\n"+d).join("\n\n");
       const ask=text+"\n\n---\nInternal drafts written by other assistants for the message above. Combine their best parts, fix any mistakes, and write one final answer in your own voice. Follow all formatting rules. Never mention drafts or other assistants.\n\n"+joined;
-      reply=puterText(await puter.ai.chat(quandoMsgs(p,ask),{model:fin.slice(6)}));
+      try{
+        reply=puterText(await puter.ai.chat(quandoMsgs(p,ask),{model:fm}));
+        s.done(qname(fin)+" wrote the answer");
+      }catch(e){s.fail(qname(fin)+" failed");throw e}
       if(plan.review&&reply){
+        const c=live.add(qname(fin)+" is double-checking the answer");
         const chk=text+"\n\n---\nHere is a proposed final answer:\n\n"+reply+"\n\nCheck it carefully for errors, gaps and anything unclear. Output only the corrected final answer, with no mention of this check.";
-        const fixed=puterText(await puter.ai.chat(quandoMsgs(p,chk),{model:fin.slice(6)}));
-        if(fixed)reply=fixed;
+        try{
+          const fixed=puterText(await puter.ai.chat(quandoMsgs(p,chk),{model:fm}));
+          if(fixed)reply=fixed;
+          c.done("Answer checked");
+        }catch(e){c.fail("Double-check failed")}
       }
     }
   }
-  return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:fin,message:text,reply:reply||"No response.",thinking:null,hadImage:!!sent,conversationId:convId})});
+  live.finish();
+  return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:fin,message:text,reply:reply||"No response.",thinking:null,steps:live.log,hadImage:!!sent,conversationId:convId})});
 }
 async function send(){
   if(ended)return;
@@ -1798,6 +1906,7 @@ async function send(){
   pend=[];$("pchips").innerHTML="";drawPend();
   inp.value="";grow();clearImg();upd();
   const t=typing();
+  const live=useQuando?liveSteps(t):null;
   try{
     if(!convId){
       const r=await api("/api/conversations",{method:"POST",headers:JSONH,body:JSON.stringify({mode,topic:mode==="learn"?topic:""})});
@@ -1805,7 +1914,7 @@ async function send(){
     }
     let r;
     if(useQuando){
-      r=await runQuando(text||"Describe this image.",sent);
+      r=await runQuando(text||"Describe this image.",sent,live);
     }else if(usePuter){
       r=await runPuter(text||"Describe this image.",sent);
     }else{
@@ -1837,7 +1946,7 @@ async function send(){
     if(!r.ok){const ed=await r.json().catch(()=>({}));add("assistant","Something went wrong."+(ed.detail?"\n\n"+ed.detail:(ed.error?"\n\n"+ed.error:"")));return}
     const d=await r.json();
     if(d.usage){me.usage=d.usage;applyUsage()}
-    const am=add("assistant",d.reply||"No response.",d.thinking,null,d.sources||d.citations);
+    const am=add("assistant",d.reply||"No response.",d.thinking,null,d.sources||d.citations,d.steps);
     if(d.ended)setEnded(true);
     const dcs=am.querySelectorAll(".dcard");
     if(dcs.length&&!matchMedia("(max-width:760px)").matches)openViewer(+dcs[dcs.length-1].dataset.doc);
