@@ -8,6 +8,31 @@
   ];
   const GOOD=["Correct!","Nice!","Perfect!","Nailed it!","Great job!"];
   const LOCK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+  const SPARKS=[0,45,90,135,180,225,270,315].map(a=>'<path d="M0-9V-4" transform="rotate('+a+')"/>').join("");
+  const MASCOT=
+    '<svg viewBox="0 -10 120 140" width="100%" height="100%" aria-hidden="true">'+
+    '<ellipse cx="60" cy="126" rx="30" ry="4.5" fill="rgba(0,0,0,.18)"/>'+
+    '<ellipse cx="40" cy="114" rx="12" ry="6.5" fill="#b9553a"/>'+
+    '<ellipse cx="80" cy="114" rx="12" ry="6.5" fill="#b9553a"/>'+
+    '<g class="marm l"><ellipse cx="9" cy="80" rx="8" ry="13" fill="#c25d41"/></g>'+
+    '<g class="marm r"><ellipse cx="111" cy="80" rx="8" ry="13" fill="#c25d41"/></g>'+
+    '<circle cx="60" cy="64" r="50" fill="#d1684a"/>'+
+    '<path d="M25 46a40 40 0 0 1 30-23" stroke="rgba(255,255,255,.4)" stroke-width="6" stroke-linecap="round" fill="none"/>'+
+    '<g transform="translate(60 8)"><g class="mspark" stroke="#fff" stroke-width="3.2" stroke-linecap="round">'+SPARKS+'</g></g>'+
+    '<ellipse cx="30" cy="80" rx="7" ry="5" fill="#f4906f" opacity=".7"/>'+
+    '<ellipse cx="90" cy="80" rx="7" ry="5" fill="#f4906f" opacity=".7"/>'+
+    '<g class="eyes">'+
+    '<g class="eye"><ellipse cx="43" cy="60" rx="9" ry="11" fill="#fff"/><circle cx="45" cy="62" r="5.5" fill="#2a1a14"/><circle cx="47" cy="59" r="1.9" fill="#fff"/></g>'+
+    '<g class="eye"><ellipse cx="77" cy="60" rx="9" ry="11" fill="#fff"/><circle cx="79" cy="62" r="5.5" fill="#2a1a14"/><circle cx="81" cy="59" r="1.9" fill="#fff"/></g>'+
+    '</g>'+
+    '<g class="happyeyes" stroke="#2a1a14" stroke-width="4" stroke-linecap="round" fill="none"><path d="M34 64q9-13 18 0"/><path d="M68 64q9-13 18 0"/></g>'+
+    '<g class="sadbrow" stroke="#2a1a14" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M33 45l17 6"/><path d="M87 45l-17 6"/></g>'+
+    '<path class="tear" d="M33 72q-5 9 0 12q5-3 0-12z" fill="#8fd3ff"/>'+
+    '<path class="mo smile" d="M48 82q12 11 24 0" stroke="#2a1a14" stroke-width="3.6" stroke-linecap="round" fill="none"/>'+
+    '<g class="mo open"><path d="M46 79q14 24 28 0z" fill="#6e2616"/><ellipse cx="60" cy="90" rx="6.5" ry="3.6" fill="#f4906f"/></g>'+
+    '<path class="mo frown" d="M48 92q12-12 24 0" stroke="#2a1a14" stroke-width="3.6" stroke-linecap="round" fill="none"/>'+
+    '<ellipse class="mo talk" cx="60" cy="86" rx="7" ry="6" fill="#6e2616"/>'+
+    '</svg>';
   const CSS=
     "#learn{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden}"+
     ".lc{flex:1;overflow:auto;padding:20px 18px 40px}"+
@@ -15,14 +40,14 @@
     ".lcol{width:100%;max-width:560px;margin:0 auto}"+
     ".lt{font:400 32px/1.2 'Source Serif 4',Georgia,serif;text-align:center;margin:18px 0 8px}"+
     ".ls{color:var(--dim);text-align:center;margin-bottom:24px}"+
-    ".lico2{width:56px;height:56px;border-radius:50%;background:var(--hover);display:grid;place-items:center;margin:30px auto 0;color:var(--dot)}"+
     ".lopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:var(--panel);margin-bottom:10px;font-size:15.5px}"+
     ".lopt:hover{background:var(--hover)}"+
     ".lopt b{display:block;font-weight:600}"+
     ".lopt small{color:var(--dim);font-size:13.5px}"+
     ".lopt.on{border-color:var(--accent);background:var(--hover)}"+
     ".lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}"+
-    ".lhead b{font:500 22px 'Source Serif 4',Georgia,serif}"+
+    ".lmid{display:flex;align-items:center;gap:10px}"+
+    ".lmid b{font:500 22px 'Source Serif 4',Georgia,serif}"+
     ".lback{color:var(--dim);padding:6px 10px;border-radius:10px}"+
     ".lback:hover{background:var(--hover);color:var(--text)}"+
     ".lxp{color:var(--dim);font-weight:500;font-size:14px}"+
@@ -35,7 +60,7 @@
     ".lname{font-size:13.5px;color:var(--dim);text-align:center}"+
     ".lreset{display:block;margin:6px auto 0;color:var(--faint);font-size:13px;padding:6px 10px}"+
     ".lreset:hover{color:var(--text)}"+
-    ".lload{flex:1;display:grid;place-items:center;color:var(--dim)}"+
+    ".lload{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--dim)}"+
     ".lbar{display:flex;align-items:center;gap:14px;padding:14px 18px}"+
     ".lx{color:var(--faint);font-size:20px;padding:4px 8px;border-radius:8px}"+
     ".lx:hover{color:var(--text);background:var(--hover)}"+
@@ -54,6 +79,8 @@
     ".lpanel.ok{border-color:#2f9e44;background:linear-gradient(rgba(47,158,68,.18),rgba(47,158,68,.18)),var(--bg)}"+
     ".lpanel.bad{border-color:#e5484d;background:linear-gradient(rgba(229,72,77,.16),rgba(229,72,77,.16)),var(--bg)}"+
     ".lpanel .in{width:100%;max-width:560px;margin:0 auto}"+
+    ".lpr{display:flex;align-items:center;gap:14px;margin-bottom:6px}"+
+    ".lpr .tcol{flex:1;min-width:0}"+
     ".lres{font:500 24px 'Source Serif 4',Georgia,serif;margin-bottom:6px}"+
     ".lpanel.ok .lres{color:#2f9e44}"+
     ".lpanel.bad .lres{color:#e5484d}"+
@@ -75,13 +102,55 @@
     ".blank{display:inline-flex;min-width:80px;min-height:36px;vertical-align:middle;margin:0 4px;padding:2px 4px;align-items:center;background:var(--hover);border-bottom:2px solid var(--faint);border-radius:8px}"+
     ".blank .chip{padding:4px 10px;border-bottom-width:2px;color:var(--text)}"+
     ".over{border-color:var(--accent)}"+
-    ".lend{text-align:center;padding-top:40px}"+
+    ".lend{text-align:center;padding-top:30px}"+
     ".lstats{display:flex;justify-content:center;gap:12px;margin:22px 0 28px}"+
     ".lstat{min-width:110px;border:2px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 14px}"+
     ".lstat small{display:block;color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.04em}"+
     ".lstat b{font-size:20px}"+
+    ".lspeak{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:6px}"+
+    ".lbub{position:relative;display:inline-block;max-width:340px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px 16px;font-size:14.5px;text-align:center}"+
+    ".lbub::after{content:'';position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--panel);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}"+
+    ".conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}"+
+    ".conf i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:mfall linear forwards}"+
     "@keyframes lup{from{transform:translateY(100%)}to{transform:none}}"+
     "@media(prefers-reduced-motion:reduce){.lpanel{animation:none}.lprog i{transition:none}}";
+  const MCSS=
+    ".mas{display:inline-block;flex-shrink:0;animation:mfloat 3.2s ease-in-out infinite}"+
+    ".mas svg{display:block;overflow:visible}"+
+    ".mas .mo,.mas .happyeyes,.mas .sadbrow,.mas .tear{display:none}"+
+    ".mas .smile{display:inline}"+
+    ".mas .eye{transform-box:fill-box;transform-origin:center;animation:mblink 4.2s infinite}"+
+    ".mas .mspark{transform-box:fill-box;transform-origin:center;animation:mspin 9s linear infinite}"+
+    ".mas .marm{transform-box:fill-box;transform-origin:50% 12%}"+
+    ".mas.happy{animation:mjump .55s ease-out 2,mfloat 3.2s ease-in-out 1.1s infinite}"+
+    ".mas.happy .smile{display:none}.mas.happy .open{display:inline}"+
+    ".mas.happy .eyes{display:none}.mas.happy .happyeyes{display:inline}"+
+    ".mas.happy .marm.l{animation:marml .3s ease-in-out infinite alternate}"+
+    ".mas.happy .marm.r{animation:marmr .3s ease-in-out infinite alternate}"+
+    ".mas.sad{animation:mshake .45s ease-in-out 1,mfloat 5s ease-in-out .5s infinite}"+
+    ".mas.sad .smile{display:none}.mas.sad .frown{display:inline}"+
+    ".mas.sad .sadbrow{display:inline}.mas.sad .tear{display:inline;animation:mtear 1.6s ease-in infinite}"+
+    ".mas.talk .smile{display:none}"+
+    ".mas.talk .talk{display:inline;transform-box:fill-box;transform-origin:center;animation:mtalk .32s ease-in-out infinite alternate}"+
+    ".mas.wave .marm.r{animation:mwave .45s ease-in-out infinite alternate}"+
+    ".mas.dance{animation:mdance .5s ease-in-out infinite alternate}"+
+    ".mas.dance .smile{display:none}.mas.dance .open{display:inline}"+
+    ".mas.dance .eyes{display:none}.mas.dance .happyeyes{display:inline}"+
+    ".mas.dance .marm.l{animation:marml .25s ease-in-out infinite alternate}"+
+    ".mas.dance .marm.r{animation:marmr .25s ease-in-out infinite alternate}"+
+    "@keyframes mfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}"+
+    "@keyframes mblink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}"+
+    "@keyframes mspin{to{transform:rotate(360deg)}}"+
+    "@keyframes mjump{0%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-22px) scale(.95,1.06)}100%{transform:translateY(0) scale(1.06,.92)}}"+
+    "@keyframes mshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}"+
+    "@keyframes mtear{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(16px);opacity:0}}"+
+    "@keyframes mtalk{from{transform:scaleY(.4)}to{transform:scaleY(1.2)}}"+
+    "@keyframes mwave{from{transform:rotate(10deg)}to{transform:rotate(-48deg)}}"+
+    "@keyframes marml{from{transform:rotate(-10deg)}to{transform:rotate(42deg)}}"+
+    "@keyframes marmr{from{transform:rotate(10deg)}to{transform:rotate(-42deg)}}"+
+    "@keyframes mdance{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-14px) rotate(7deg)}}"+
+    "@keyframes mfall{to{transform:translateY(900px) rotate(540deg)}}"+
+    "@media(prefers-reduced-motion:reduce){.mas,.mas *{animation:none !important}}";
 
   let root=null,tp="",view="",run=null,store={};
   try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
@@ -104,6 +173,33 @@
     }
     return a;
   }
+  function mascot(size,mood){
+    const w=el("div","mas "+mood);
+    w.style.width=size+"px";
+    w.style.height=Math.round(size*1.17)+"px";
+    w.innerHTML=MASCOT;
+    if(mood==="idle"||mood==="wave"){
+      w.style.cursor="pointer";
+      w.onclick=()=>{
+        w.className="mas happy";
+        setTimeout(()=>{w.className="mas "+mood},1300);
+      };
+    }
+    return w;
+  }
+  function confetti(){
+    const cols=["#58b947","#4f5fe0","#e8613c","#f2c14e","#e5484d"];
+    const box=el("div","conf");
+    for(let i=0;i<30;i++){
+      const s=el("i");
+      s.style.left=Math.random()*100+"%";
+      s.style.background=cols[i%cols.length];
+      s.style.animationDelay=(Math.random()*.7)+"s";
+      s.style.animationDuration=(1.8+Math.random()*1.6)+"s";
+      box.appendChild(s);
+    }
+    root.appendChild(box);
+  }
   function ready(b){if(run&&run.ui)run.ui.go.disabled=!b}
   function put(n){
     root.innerHTML="";
@@ -111,7 +207,7 @@
   }
   function build(){
     const s=document.createElement("style");
-    s.textContent=CSS;
+    s.textContent=CSS+MCSS;
     document.head.appendChild(s);
     root=el("div");
     root.id="learn";
@@ -122,9 +218,10 @@
   function lock(){
     view="lock";
     const w=el("div","lc"),c=el("div","lcol");
-    const ic=el("div","lico2");
-    ic.innerHTML=LOCK;
-    c.appendChild(ic);
+    const sp=el("div","lspeak");
+    sp.appendChild(el("div","lbub","Lessons are a Premium thing. Come join me!"));
+    sp.appendChild(mascot(110,"idle"));
+    c.appendChild(sp);
     c.appendChild(el("div","lt","Learn is Premium"));
     c.appendChild(el("div","ls","Lessons, quizzes and AI explanations are only for Premium accounts."));
     const b=el("button","lbtn","See options");
@@ -140,6 +237,10 @@
   function topics(){
     view="topics";
     const w=el("div","lc"),c=el("div","lcol");
+    const sp=el("div","lspeak");
+    sp.appendChild(el("div","lbub","Hi, I'm Limo! Ready to learn some code?"));
+    sp.appendChild(mascot(120,"wave"));
+    c.appendChild(sp);
     c.appendChild(el("div","lt","What do you want to learn?"));
     c.appendChild(el("div","ls","Pick a language to start a course."));
     TOPICS.forEach(t=>{
@@ -162,8 +263,12 @@
     view="place";
     const s=st(tp);
     const w=el("div","lc"),c=el("div","lcol");
+    const sp=el("div","lspeak");
+    sp.appendChild(el("div","lbub","Tell me where you're at and I'll set your starting point."));
+    sp.appendChild(mascot(110,"talk"));
+    c.appendChild(sp);
     c.appendChild(el("div","lt","New to "+tp+"?"));
-    c.appendChild(el("div","ls","Tell us where you're at and we'll set your starting point."));
+    c.appendChild(el("div","ls","Pick the one that fits you best."));
     LEVELS.forEach((l,i)=>{
       const b=el("button","lopt");
       b.type="button";
@@ -193,8 +298,11 @@
     const back=el("button","lback","\u2039 Courses");
     back.type="button";
     back.onclick=()=>{topic="";tp="";paintPicker();greet();topics()};
+    const mid=el("div","lmid");
+    mid.appendChild(mascot(40,"idle"));
+    mid.appendChild(el("b","",tp));
     head.appendChild(back);
-    head.appendChild(el("b","",tp));
+    head.appendChild(mid);
     head.appendChild(el("span","lxp","\u2605 "+s.xp+" XP"));
     c.appendChild(head);
     const p=el("div","lpath");
@@ -232,6 +340,7 @@
   function msg(text,retry){
     view="msg";
     const w=el("div","lc"),c=el("div","lcol lend");
+    c.appendChild(mascot(100,"sad"));
     c.appendChild(el("div","lt",text));
     const row=el("div");
     row.style.display="flex";
@@ -276,7 +385,10 @@
 
   async function startLesson(i){
     view="load";
-    put(el("div","lload","Building your lesson..."));
+    const ld=el("div","lload");
+    ld.appendChild(mascot(100,"talk"));
+    ld.appendChild(el("div","","Building your lesson..."));
+    put(ld);
     let r;
     try{
       r=await api("/api/learn/lesson",{method:"POST",headers:JSONH,body:JSON.stringify({topic:tp,unit:UNITS[i],level:st(tp).level||0,index:i})});
@@ -493,11 +605,16 @@
 
     const p=el("div","lpanel "+(r.ok?"ok":"bad"));
     const inner=el("div","in");
-    inner.appendChild(el("div","lres",r.ok?GOOD[Math.floor(Math.random()*GOOD.length)]:"Incorrect"));
+    const top=el("div","lpr");
+    top.appendChild(mascot(72,r.ok?"happy":"sad"));
+    const tcol=el("div","tcol");
+    tcol.appendChild(el("div","lres",r.ok?GOOD[Math.floor(Math.random()*GOOD.length)]:"Incorrect"));
     if(!r.ok){
-      inner.appendChild(el("div","lans","Correct answer:"));
-      inner.appendChild(el("div","lans2",r.right));
+      tcol.appendChild(el("div","lans","Correct answer:"));
+      tcol.appendChild(el("div","lans2",r.right));
     }
+    top.appendChild(tcol);
+    inner.appendChild(top);
     const ex=el("div","lexp");
     ex.hidden=true;
     inner.appendChild(ex);
@@ -540,6 +657,7 @@
     const i=run.i;
     view="msg";
     const w=el("div","lc"),c=el("div","lcol lend");
+    c.appendChild(mascot(120,"sad"));
     c.appendChild(el("div","lt","Out of hearts"));
     c.appendChild(el("div","ls","Don't worry, mistakes are how you learn. Give it another go."));
     const row=el("div");
@@ -567,6 +685,7 @@
     const hearts=run.hearts;
     view="done";
     const w=el("div","lc"),c=el("div","lcol lend");
+    c.appendChild(mascot(150,"dance"));
     c.appendChild(el("div","lt","Lesson complete!"));
     c.appendChild(el("div","ls",UNITS[run.i]+" \u00b7 "+tp));
     const stats=el("div","lstats");
@@ -583,6 +702,7 @@
     c.appendChild(b);
     w.appendChild(c);
     put(w);
+    confetti();
     b.focus();
   }
 
