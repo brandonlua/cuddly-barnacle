@@ -2,147 +2,271 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <script>if(location.protocol==="http:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);if(/\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"").replace(/\.html$/,"")+location.search+location.hash);</script>
+<script>try{var t=localStorage.getItem("asaplimo_theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
 <title>asaplimo — subscription</title>
 <link rel="icon" type="image/png" href="icons/logo.png">
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-body{-webkit-font-smoothing:antialiased;}
-#topbar{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border);}
-#back-link{color:var(--text-dim);font-size:14px;text-decoration:none;}
-#back-link:hover{color:var(--text);}
-#theme-btn{margin-left:auto;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-dim);}
-#theme-btn svg{display:none;}
-:root:not([data-theme="dark"]) #theme-btn .icon-moon{display:block;}
-:root[data-theme="dark"] #theme-btn .icon-sun{display:block;}
-#page{max-width:760px;margin:0 auto;padding:56px 20px 80px;}
-.hero{text-align:center;margin-bottom:40px;}
-.hero h1{font-size:32px;margin-bottom:10px;}
-.hero p{font-size:15px;}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
-.plan{padding:24px;position:relative;}
-.plan-badge{position:absolute;top:-11px;left:20px;font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px;}
-.plan-name{font-size:14px;color:var(--text-dim);margin-bottom:4px;}
-.plan-price{font-size:30px;font-weight:600;margin-bottom:2px;}
-.plan-price span{font-size:14px;font-weight:400;color:var(--text-dim);}
-.plan-sub{font-size:13px;color:var(--text-faint);margin-bottom:20px;}
-.feat{display:flex;gap:8px;font-size:14px;color:var(--text-dim);margin-bottom:10px;line-height:1.4;}
-.feat svg{flex-shrink:0;margin-top:2px;}
-.feat.no,.feat.no svg{color:var(--text-faint);}
-.btn{width:100%;display:flex;align-items:center;justify-content:center;padding:13px 14px;font-size:15px;font-weight:500;cursor:pointer;}
-#code-toggle{display:block;text-align:center;color:var(--text-faint);font-size:13px;margin-top:18px;text-decoration:underline;cursor:pointer;}
-#code-toggle:hover{color:var(--text-dim);}
-#code-wrap{max-width:320px;margin:14px auto 0;display:none;}
-#code-input{width:100%;padding:10px 12px;margin-bottom:8px;font-size:14px;text-transform:uppercase;}
-#code-error{color:var(--danger);font-size:13px;text-align:center;display:none;margin-top:6px;}
-.foot{text-align:center;margin-top:32px;font-size:13px;line-height:1.6;}
-@media (max-width:600px){.plans{grid-template-columns:1fr;}}
+:root{--bg:#ffffff;--rail:#f1f0ec;--panel:#f6f5f2;--hover:#e9e7e1;--line:#e2dfd6;--text:#1f1e1d;--dim:#66645d;--faint:#99968d;--accent:#4f5fe0;--dot:#e8613c;--ok:#0f8a6a}
+:root[data-theme="dark"]{--bg:#0f0f0f;--rail:#0a0a0a;--panel:#1a1a1a;--hover:#222222;--line:#262626;--text:#ececea;--dim:#a3a29c;--faint:#6f6e69;--accent:#7b88ff;--dot:#f0623c;--ok:#2fd3a4}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html,body{min-height:100%}
+body{background:var(--rail);color:var(--text);font:15px/1.6 Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:8px;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+svg{flex-shrink:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#shell{max-width:1000px;margin:0 auto;min-height:calc(100dvh - 16px);border:1px solid var(--line);border-radius:18px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+#topbar{display:flex;align-items:center;gap:8px;padding:12px 16px;min-height:62px;border-bottom:1px solid var(--line)}
+#back{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;color:var(--dim);font-size:14px;text-decoration:none}
+#back:hover{background:var(--hover);color:var(--text)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim);margin-left:6px}
+.crumb b{font-weight:500;color:var(--text)}
+#theme-btn{margin-left:auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--dim)}
+#theme-btn:hover{background:var(--hover);color:var(--text)}
+#theme-btn svg{display:none}
+:root:not([data-theme="dark"]) #theme-btn .icon-moon{display:block}
+:root[data-theme="dark"] #theme-btn .icon-sun{display:block}
+#page{width:100%;max-width:780px;margin:0 auto;padding:48px 20px 64px}
+.hero{text-align:center;margin-bottom:36px}
+.hero h1{font:400 38px/1.2 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin-bottom:10px}
+.hero p{color:var(--dim);font-size:15px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px;border:1px solid var(--line);border-radius:20px;background:var(--panel);font-size:13px;color:var(--dim)}
+.status b{color:var(--ok);font-weight:500}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.plan{position:relative;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.plan.hl{border-color:var(--faint);background:var(--bg);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.badge{position:absolute;top:-11px;left:20px;padding:2px 12px;border-radius:20px;background:var(--accent);color:#fff;font-size:12px;font-weight:500}
+.pname{font-size:14px;color:var(--dim);margin-bottom:4px}
+.pprice{font:500 34px/1.2 "Source Serif 4",Georgia,serif;margin-bottom:2px}
+.pprice span{font:400 14px Inter,sans-serif;color:var(--dim)}
+.psub{font-size:13px;color:var(--faint);margin-bottom:20px}
+.feat{display:flex;gap:10px;font-size:14px;color:var(--dim);margin-bottom:10px;line-height:1.4}
+.feat svg{margin-top:2px;color:var(--ok)}
+.feat.no,.feat.no svg{color:var(--faint)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:22px;background:var(--text);color:var(--bg);font-size:15px;font-weight:500}
+.go:hover{opacity:.9}
+.go:disabled{opacity:.5;cursor:default}
+.b2{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:9px 16px;background:var(--hover);font-size:14px}
+.b2:hover{background:var(--line)}
+.b2:disabled{opacity:.5}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--panel);margin-top:20px;overflow:hidden}
+.card .ch{padding:18px 20px 4px}
+.card .ch h2{font:500 21px "Source Serif 4",Georgia,serif;margin-bottom:4px}
+.card .ch p{color:var(--dim);font-size:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
+.row small{display:block;color:var(--faint);font-size:13px}
+.row .l{font-weight:500}
+.coffee{display:flex;align-items:center;gap:16px;padding:18px 20px}
+.coffee .ic{width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--dot);flex-shrink:0}
+.coffee .tx{flex:1;min-width:0}
+.coffee .tx b{display:block;font-weight:500}
+.coffee .tx small{color:var(--dim);font-size:13.5px}
+.coffee .b2{width:auto;white-space:nowrap}
+#code-toggle{display:block;text-align:center;color:var(--faint);font-size:13px;margin-top:22px;text-decoration:underline;cursor:pointer;width:100%}
+#code-toggle:hover{color:var(--dim)}
+#code-wrap{max-width:360px;margin:14px auto 0;display:none}
+.cin{width:100%;padding:10px 12px;margin-bottom:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;outline:none;font-size:14px;text-transform:uppercase}
+.cin:focus{border-color:var(--faint)}
+#code-error{color:#e5604f;font-size:13px;text-align:center;display:none;margin-top:6px}
+#payerr{color:#e5604f;font-size:13px;padding:0 20px 12px;min-height:0}
+.foot{text-align:center;margin-top:30px;font-size:13px;line-height:1.6;color:var(--faint)}
+@media(max-width:640px){.plans{grid-template-columns:1fr}.hero h1{font-size:30px}.coffee{flex-wrap:wrap}.coffee .b2{width:100%}.crumb{display:none}body{padding:0}#shell{border:0;border-radius:0;min-height:100dvh}}
 </style>
 </head>
 <body>
-<div id="topbar">
-  <a id="back-link" href="chat">&larr; Back to chat</a>
-  <button id="theme-btn" title="Toggle theme">
-    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-  </button>
-</div>
-
-<div id="page">
-  <div class="hero">
-    <h1>Upgrade to Premium</h1>
-    <p>Use the best models and keep chatting after your trial ends.</p>
+<div id="shell">
+  <div id="topbar">
+    <a id="back" href="chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back to chat</a>
+    <div class="crumb"><span>&rsaquo;</span><b>Subscription</b></div>
+    <button id="theme-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
+      <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
   </div>
 
-  <div class="plans">
-    <div class="plan">
-      <div class="plan-name">Free trial</div>
-      <div class="plan-price">$0</div>
-      <div class="plan-sub">4 days, then it ends</div>
-      <div class="feat yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Standard models</div>
-      <div class="feat yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Limited daily messages</div>
-      <div class="feat no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>Premium models</div>
-      <div class="feat no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>Unlimited messages</div>
+  <div id="page">
+    <div class="hero">
+      <h1>Upgrade to Premium</h1>
+      <p>Use the best models and keep chatting after your trial ends.</p>
+      <div class="status" id="status" hidden><b>Premium active</b><span>Your account has no usage limits.</span></div>
     </div>
 
-    <div class="plan highlight">
-      <div class="plan-badge">Premium</div>
-      <div class="plan-name">Premium</div>
-      <div class="plan-price">$5<span>/month</span></div>
-      <div class="plan-sub">Cancel anytime</div>
-      <div class="feat yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Premium models</div>
-      <div class="feat yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Unlimited messages</div>
-      <div class="feat yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>File and image uploads</div>
-      <div class="feat yes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Full chat history</div>
+    <div class="plans">
+      <div class="plan">
+        <div class="pname">Free trial</div>
+        <div class="pprice">$0</div>
+        <div class="psub">4 days, then it ends</div>
+        <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Standard models</div>
+        <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Limited daily messages</div>
+        <div class="feat no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Premium models</div>
+        <div class="feat no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Unlimited messages</div>
+      </div>
+      <div class="plan hl">
+        <div class="badge">Premium</div>
+        <div class="pname">Premium</div>
+        <div class="pprice">$5<span>/month</span></div>
+        <div class="psub">Cancel anytime</div>
+        <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Premium models</div>
+        <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited messages</div>
+        <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>File and image uploads</div>
+        <div class="feat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Full chat history</div>
+      </div>
     </div>
+
+    <button class="go" id="upgrade-btn" type="button">Upgrade for $5/month</button>
+
+    <div class="card" id="packs-card">
+      <div class="ch"><h2>Buy tokens</h2><p>Tokens are used after your free usage runs out. One-time payment, no subscription.</p></div>
+      <div id="packs"></div>
+      <div id="payerr"></div>
+    </div>
+
+    <div class="card">
+      <div class="coffee">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17M7 2v3M11 2v3M15 2v3"/></svg></div>
+        <div class="tx"><b>Buy me a coffee</b><small>Enjoying asaplimo? A small donation keeps it running.</small></div>
+        <button class="b2" id="donate-btn" type="button">Donate a coffee</button>
+      </div>
+    </div>
+
+    <button id="code-toggle" type="button">Have a code?</button>
+    <div id="code-wrap">
+      <input class="cin" id="code-input" placeholder="Enter code">
+      <button class="go" id="code-submit-btn" type="button">Unlock</button>
+      <div id="code-error">That code isn't valid.</div>
+    </div>
+
+    <div class="foot">Payments are handled securely by Stripe. Cancel anytime.<br>asaplimo by gbubemi (aka Mitchell)</div>
   </div>
-
-  <button class="btn primary" id="upgrade-btn">Upgrade for $5/month</button>
-
-  <span id="code-toggle">Have a code?</span>
-  <div id="code-wrap">
-    <input id="code-input" placeholder="Enter code">
-    <button class="btn primary" id="code-submit-btn">Unlock</button>
-    <div id="code-error">That code isn't valid.</div>
-  </div>
-
-  <div class="foot">Payments are handled securely by Stripe. Cancel anytime.<br>asaplimo by gbubemi (aka Mitchell)</div>
 </div>
 
 <script>
-const API_BASE = "https://frosty-moon-2b57.oakambe24fi.workers.dev";
-const TOKEN_KEY = "asaplimo_session_token";
-const THEME_KEY = "asaplimo_theme";
+const API_BASE="https://frosty-moon-2b57.oakambe24fi.workers.dev";
+const TOKEN_KEY="asaplimo_session_token";
+const THEME_KEY="asaplimo_theme";
+const DONATE_URL="https://donate.stripe.com/REPLACE_WITH_YOUR_LINK";
+const $=id=>document.getElementById(id);
 
 function authHeaders(extra){
-  let token = null;
-  try{ token = localStorage.getItem(TOKEN_KEY); }catch(e){}
-  return Object.assign({ Authorization: "Bearer " + (token || "") }, extra || {});
+  let token=null;
+  try{token=localStorage.getItem(TOKEN_KEY)}catch(e){}
+  return Object.assign({Authorization:"Bearer "+(token||"")},extra||{});
 }
 
-function applyTheme(theme){
-  document.documentElement.setAttribute("data-theme", theme);
-  try{ localStorage.setItem(THEME_KEY, theme); }catch(e){}
-}
-document.getElementById("theme-btn").addEventListener("click", ()=>{
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  applyTheme(dark ? "light" : "dark");
+$("theme-btn").addEventListener("click",()=>{
+  const dark=document.documentElement.getAttribute("data-theme")==="dark";
+  const next=dark?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem(THEME_KEY,next)}catch(e){}
 });
 
-document.getElementById("upgrade-btn").addEventListener("click", async ()=>{
-  const btn = document.getElementById("upgrade-btn");
-  btn.disabled = true;
+let premium=false;
+
+function paintPremium(){
+  $("status").hidden=!premium;
+  $("upgrade-btn").disabled=premium;
+  $("upgrade-btn").textContent=premium?"You're on Premium":"Upgrade for $5/month";
+  $("packs-card").hidden=premium;
+}
+
+async function loadMe(){
   try{
-    const res = await fetch(API_BASE + "/api/checkout", { method:"POST", headers: authHeaders() });
-    const data = await res.json();
-    if(data.url){ location.href = data.url; return; }
+    const res=await fetch(API_BASE+"/api/me",{headers:authHeaders()});
+    if(res.status===401){location.href="./";return}
+    const d=await res.json();
+    if(!d.authenticated){location.href="./";return}
+    premium=!!(d.paid||d.networkUnlocked);
+    paintPremium();
   }catch(e){}
-  btn.disabled = false;
-});
+}
 
-document.getElementById("code-toggle").addEventListener("click", ()=>{
-  const w = document.getElementById("code-wrap");
-  w.style.display = (w.style.display === "block") ? "none" : "block";
-});
-
-document.getElementById("code-submit-btn").addEventListener("click", async ()=>{
-  const code = document.getElementById("code-input").value.trim();
-  const err = document.getElementById("code-error");
-  if(!code) return;
+async function loadPacks(){
   try{
-    const res = await fetch(API_BASE + "/api/network-unlock", {
-      method:"POST",
-      headers: authHeaders({ "Content-Type":"application/json" }),
-      body: JSON.stringify({ code })
+    const res=await fetch(API_BASE+"/api/tokens",{headers:authHeaders()});
+    const d=await res.json();
+    const box=$("packs");
+    box.innerHTML="";
+    (d.packs||[]).forEach(p=>{
+      const row=document.createElement("div");
+      row.className="row";
+      const l=document.createElement("div");
+      const t=document.createElement("div");
+      t.className="l";
+      t.textContent=p.tokens.toLocaleString()+" tokens";
+      const s=document.createElement("small");
+      s.textContent="$"+(p.cents/100).toFixed(2)+" one-time";
+      l.appendChild(t);
+      l.appendChild(s);
+      const b=document.createElement("button");
+      b.type="button";
+      b.className="b2";
+      b.textContent="Buy";
+      b.onclick=()=>buyPack(p.id,b);
+      row.appendChild(l);
+      row.appendChild(b);
+      box.appendChild(row);
     });
-    if(res.ok){ location.href = "chat"; }
-    else err.style.display = "block";
-  }catch(e){ err.style.display = "block"; }
+  }catch(e){
+    $("payerr").textContent="Could not load token packs."
+  }
+}
+
+async function buyPack(id,b){
+  $("payerr").textContent="";
+  b.disabled=true;
+  try{
+    const res=await fetch(API_BASE+"/api/tokens/checkout",{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify({pack:id})});
+    const d=await res.json().catch(()=>({}));
+    if(d.url){location.href=d.url;return}
+    $("payerr").textContent="Could not start checkout. Try again.";
+  }catch(e){
+    $("payerr").textContent="Could not reach the server.";
+  }
+  b.disabled=false;
+}
+
+$("upgrade-btn").addEventListener("click",async()=>{
+  const btn=$("upgrade-btn");
+  btn.disabled=true;
+  try{
+    const res=await fetch(API_BASE+"/api/checkout",{method:"POST",headers:authHeaders()});
+    const data=await res.json();
+    if(data.url){location.href=data.url;return}
+  }catch(e){}
+  btn.disabled=false;
 });
+
+$("donate-btn").addEventListener("click",()=>{
+  window.open(DONATE_URL,"_blank","noopener");
+});
+
+$("code-toggle").addEventListener("click",()=>{
+  const w=$("code-wrap");
+  w.style.display=w.style.display==="block"?"none":"block";
+});
+
+$("code-submit-btn").addEventListener("click",async()=>{
+  const code=$("code-input").value.trim();
+  const err=$("code-error");
+  if(!code)return;
+  try{
+    const res=await fetch(API_BASE+"/api/network-unlock",{
+      method:"POST",
+      headers:authHeaders({"Content-Type":"application/json"}),
+      body:JSON.stringify({code})
+    });
+    if(res.ok){location.href="chat"}
+    else err.style.display="block";
+  }catch(e){err.style.display="block"}
+});
+
+loadMe();
+loadPacks();
 </script>
-<script src="theme.js"></script>
 </body>
 </html>
