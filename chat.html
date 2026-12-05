@@ -284,41 +284,48 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 .lmodal .sin{text-align:center;margin-top:8px;font-size:22px;font-weight:500;padding:12px 14px;border-radius:14px;background:var(--bg)}
 .lmodal .sin::-webkit-outer-spin-button,.lmodal .sin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .lmodal .sin[type=number]{-moz-appearance:textfield}
-.smodal{width:100%;max-width:900px;height:min(680px,92dvh);background:var(--bg);border:1px solid var(--line);border-radius:20px;display:flex;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.45)}
-.snav{width:220px;background:var(--side);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:2px;flex-shrink:0}
-.snav h2{font:500 21px "Source Serif 4",Georgia,serif;padding:0 10px 16px}
-.snav button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:10px;color:var(--dim);font-size:14.5px}
+.smodal{width:100%;max-width:880px;height:min(640px,92dvh);background:var(--bg);border:1px solid var(--line);border-radius:22px;display:flex;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.snav{width:230px;background:var(--side);border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.snav h2{font:500 22px "Source Serif 4",Georgia,serif;padding:0 10px 18px}
+.snav button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:12px;color:var(--dim);font-size:14.5px}
 .snav button:hover{background:var(--hover);color:var(--text)}
 .snav button.on{background:var(--hover);color:var(--text);font-weight:500}
+.snav .sg{flex:1}
 .sright{flex:1;display:flex;flex-direction:column;min-width:0}
-.shead{display:flex;justify-content:space-between;align-items:center;padding:18px 26px 12px}
-.shead h3{font:500 24px "Source Serif 4",Georgia,serif}
-.spane{flex:1;overflow:auto;padding:4px 26px 30px}
-.scard{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:16px;overflow:hidden}
+.shead{display:flex;justify-content:space-between;align-items:center;padding:20px 28px 10px}
+.shead h3{font:500 26px "Source Serif 4",Georgia,serif}
+.spane{flex:1;overflow:auto;padding:6px 28px 30px}
+.scard{border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:16px;overflow:hidden}
 .scard .srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;border-bottom:1px solid var(--line)}
 .scard .srow:last-child{border-bottom:0}
 .scard .srow small,.scard small{display:block;color:var(--faint);font-size:13px;line-height:1.45}
 .scard.pad{padding:18px}
 .scard.pad h4{font-size:16px;font-weight:600}
 .scard.pad p{color:var(--dim);margin:4px 0 14px;font-size:14px}
+.shero{display:flex;align-items:center;gap:16px;padding:20px 18px;border-bottom:1px solid var(--line);background:var(--hover)}
+.shero .bigav{flex-shrink:0}
+.shero .who{min-width:0;flex:1}
+.shero .who b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shero .who span{display:block;color:var(--dim);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shero .who small{margin-top:2px}
 .sl{font-weight:500}
 .dim{color:var(--dim)}
 .sin{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none;width:240px;max-width:100%}
 .sin:focus{border-color:var(--faint)}
 .sin.full{width:100%}
-.coderow{display:flex;gap:8px}
-.coderow .sin{flex:1;width:auto;text-transform:uppercase}
 .b2{border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--hover);font-size:14px}
 .b2:hover{background:var(--line)}
 .bp{background:#fff;color:#000;border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-weight:600;width:100%}
 .bp:hover{background:#ececea}
 .bp:disabled{opacity:.5}
+.gobtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border-radius:22px;background:var(--text);color:var(--bg);font-weight:500;font-size:14.5px}
+.gobtn:hover{opacity:.9}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{padding:7px 16px;font-size:14px;color:var(--dim)}
 .seg button.on{background:var(--hover);color:var(--text)}
-.bigav{width:56px;height:56px;font-size:22px;cursor:pointer}
+.bigav{width:64px;height:64px;font-size:24px;cursor:pointer}
 .tag{padding:3px 12px;border-radius:20px;background:var(--hover);font-size:13px;font-weight:500;white-space:nowrap}
-.tag.pro{background:#fff;color:#000;border:1px solid var(--line)}
+.tag.pro{background:var(--accent);color:#fff;border:0}
 .umeter{padding:18px}
 .uhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
 .bar{height:9px;border-radius:99px;background:var(--hover);overflow:hidden}
@@ -329,7 +336,6 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 .how ul{margin:0 0 10px 18px;color:var(--dim);font-size:14px}
 .how li{margin-bottom:6px}
 .err{color:#e5604f;font-size:13px;min-height:18px;margin-bottom:8px}
-.fine{margin:10px 0 0 !important;font-size:12.5px !important;color:var(--faint) !important}
 @media(max-width:760px){
   #rail{display:none}
   #shell{margin:0;border:0;border-radius:0}
@@ -344,9 +350,9 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
   .modes button{padding:7px 12px}
   #langn{display:none}
   #pill .long{display:none}
-  .smodal{flex-direction:column}
+  .smodal{flex-direction:column;height:92dvh}
   .snav{width:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
-  .snav h2{display:none}
+  .snav h2,.snav .sg{display:none}
   .snav button{white-space:nowrap}
   .shead{padding:14px 18px 8px}
   .spane{padding:4px 16px 24px}
@@ -367,7 +373,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
     <button class="rb" id="r-search" aria-label="Search" title="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="rb on" id="r-home" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V21h-6v-6H9v6H3V10.5z"/></svg></button>
     <button class="rb" id="r-cal" aria-label="Calendar" title="Calendar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
-    <button class="rb" id="r-up" aria-label="Tokens" title="Tokens"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.9-2.5.9-2.5 1.9 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></button>
+    <button class="rb" id="r-up" aria-label="Subscription" title="Subscription"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.9-2.5.9-2.5 1.9 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></button>
     <span class="grow"></span>
     <button class="rb" id="r-set" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span class="badge" id="rbadge"></span></button>
   </nav>
@@ -438,7 +444,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
           </form>
         </div>
         <div class="foot">
-          <div class="note">asaplimo can make mistakes. Please double-check responses before using or acknowledging it.</div>
+          <div class="note">asaplimo is can make mistakes. Please double-check responses before using or acknowledging it.</div>
           <div class="mwrap"><button type="button" id="model-btn"><img class="mi" id="micon" alt="" hidden><span id="mname">Model</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="model-panel" hidden></div><div id="effort-panel" hidden></div></div>
         </div>
       </div>
@@ -490,9 +496,8 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
     <p id="lbody"></p>
     <p class="lnote" id="lnote" hidden></p>
     <p>Your free usage resets in <b id="ltime"></b>.</p>
-    <p>Don't want to wait? Buy tokens and keep going right away.</p>
-    <button class="bp" id="lbuy" type="button">Buy tokens</button>
-    <button class="b2" id="lcode" type="button">Enter code</button>
+    <p>Don't want to wait? Get Premium or buy tokens and keep going right away.</p>
+    <button class="bp" id="lbuy" type="button">Go to subscription</button>
     <button class="lx" id="lclose" type="button">Not now</button>
   </div>
 </div>
@@ -501,24 +506,26 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
   <div class="smodal" role="dialog" aria-label="Settings">
     <nav class="snav">
       <h2>Settings</h2>
-      <button data-t="account" class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Account</button>
-      <button data-t="usage"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Usage</button>
-      <button data-t="billing"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.9-2.5.9-2.5 1.9 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg>Tokens</button>
-      <button data-t="appearance"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>Appearance</button>
+      <button data-t="account" class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Account</button>
+      <button data-t="usage"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Usage</button>
+      <button data-t="billing"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg>Plan</button>
+      <button data-t="appearance"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>Appearance</button>
+      <span class="sg"></span>
+      <button id="snav-out"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button>
     </nav>
     <div class="sright">
       <div class="shead"><h3 id="stitle">Account</h3><button class="icon" id="sclose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="spane">
         <section data-p="account">
           <div class="scard">
-            <div class="srow"><div style="display:flex;align-items:center;gap:14px"><div class="av bigav" id="bigav" title="Change photo"></div><div><div class="sl">Profile photo</div><small>PNG, JPEG or WebP. Click the photo to change it.</small></div></div></div>
+            <div class="shero">
+              <div class="av bigav" id="bigav" title="Change photo"></div>
+              <div class="who"><b id="sname"></b><span id="semail"></span><small>Click the photo to change it. PNG, JPEG or WebP.</small></div>
+              <span class="tag" id="stag"></span>
+            </div>
             <input type="file" id="photo" accept="image/*" hidden>
             <div class="srow"><label for="fname" class="sl">Display name</label><input class="sin" id="fname" maxlength="60"></div>
-            <div class="srow"><div class="sl">Email</div><div id="semail" class="dim"></div></div>
             <div class="srow"><div class="sl">Age</div><div id="sage" class="dim"></div></div>
-          </div>
-          <div class="scard">
-            <div class="srow"><div><div class="sl">Log out</div><small>You can sign back in with Google any time.</small></div><button class="b2" id="out2">Log out</button></div>
           </div>
         </section>
         <section data-p="usage" hidden>
@@ -544,24 +551,14 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
         </section>
         <section data-p="billing" hidden>
           <div class="scard">
-            <div class="srow"><div><div class="sl">Token balance</div><small id="plansub"></small></div><span class="tag" id="planname"></span></div>
+            <div class="srow"><div><div class="sl">Current plan</div><small id="plansub"></small></div><span class="tag" id="planname"></span></div>
+            <div class="srow"><div><div class="sl">Token balance</div><small>Used after your free usage runs out</small></div><span class="tag" id="tokname"></span></div>
           </div>
-          <div id="payarea">
-            <div class="scard pad">
-              <h4>Buy tokens</h4>
-              <p>Tokens are used after your free usage runs out, so you can keep chatting, coding and learning without waiting. One-time payment, no subscription.</p>
-              <div class="scard" id="packs" style="margin-bottom:0"></div>
-              <div class="err" id="payerr" style="margin-top:10px"></div>
-              <p class="fine">Payments are processed securely by Stripe.</p>
-            </div>
-            <div class="scard pad">
-              <h4>Enter code</h4>
-              <p>Have an unlock code? Enter it to remove all usage limits.</p>
-              <div class="coderow"><input class="sin" id="codein" placeholder="Enter code"><button class="b2" id="codebtn">Unlock</button></div>
-              <div class="err" id="codeerr" style="margin:8px 0 0"></div>
-            </div>
+          <div class="scard pad">
+            <h4>Subscription</h4>
+            <p id="subtext"></p>
+            <button type="button" class="gobtn" id="gosub"></button>
           </div>
-          <div id="paid" class="scard pad" hidden><h4>Unlimited usage</h4><p style="margin-bottom:0">Your account has no usage limits and every model is unlocked.</p></div>
         </section>
         <section data-p="appearance" hidden>
           <div class="scard">
@@ -574,7 +571,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 </div>
 
 <script>
-const API="https://frosty-moon-2b57.oakambe24fi.workers.dev",TK="asaplimo_session_token",TH="asaplimo_theme";
+const API="https://frosty-moon-2b57.oakambe24fi.workers.dev",TK="asaplimo_session_token",TH="asaplimo_theme",SUB="subscription";
 const $=id=>document.getElementById(id);
 const JSONH={"Content-Type":"application/json"};
 const SPARK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>';
@@ -600,10 +597,11 @@ function iconFor(el,maker){
   el.onerror=()=>{el.onerror=()=>{el.hidden=true};el.src=RAW+p};
   el.src=p;
 }
-const TITLES={account:"Account",usage:"Usage",billing:"Tokens",appearance:"Appearance"};
-let me=null,premium=false,limited=false,limitUntil=0,ended=false,convId=null,convs=[],busy=false,models=[],cur="",img=null,packsLoaded=false;
+const TITLES={account:"Account",usage:"Usage",billing:"Plan",appearance:"Appearance"};
+let me=null,premium=false,limited=false,limitUntil=0,ended=false,convId=null,convs=[],busy=false,models=[],cur="",img=null;
 let mode="chat",lang="Auto-detect",topic="",view="home",calY=0,calM=0,calSel=null,calInit=false;
 const tok=()=>{try{return localStorage.getItem(TK)}catch(e){return null}};
+const goSub=()=>{location.href=SUB};
 
 async function api(path,opt){
   const o=opt||{};
@@ -1221,7 +1219,7 @@ $("crumb-home").onclick=()=>{setView("home");reset()};
 $("r-cal").onclick=()=>setView(view==="cal"?"home":"cal");
 $("calbtn").onclick=()=>setView(view==="cal"?"home":"cal");
 $("r-search").onclick=openSearch;
-$("r-up").onclick=()=>openSettings("billing");
+$("r-up").onclick=goSub;
 $("r-set").onclick=()=>openSettings("account");
 $("burger").onclick=()=>{$("side").classList.add("open");$("scrim").classList.add("on")};
 $("collapse").onclick=()=>{if(matchMedia("(max-width:760px)").matches)closeSide();else $("side").classList.add("collapsed")};
@@ -1229,7 +1227,7 @@ $("scrim").onclick=closeSide;
 $("sbtn").onclick=()=>{$("q").hidden=!$("q").hidden;if(!$("q").hidden)$("q").focus();else{$("q").value="";renderList()}};
 $("q").oninput=renderList;
 async function logout(){try{await api("/api/logout",{method:"POST"})}catch(e){}try{localStorage.removeItem(TK)}catch(e){}location.href="./"}
-$("out2").onclick=logout;
+$("snav-out").onclick=logout;
 $("ageout").onclick=logout;
 
 async function loadConvs(){
@@ -1349,15 +1347,15 @@ async function openConv(id){
 function openSettings(t){
   $("settings").hidden=false;
   $("stitle").textContent=TITLES[t]||"Settings";
-  document.querySelectorAll(".snav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll(".snav button[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   document.querySelectorAll("[data-p]").forEach(s=>{s.hidden=s.dataset.p!==t});
-  if(t==="billing"&&!premium)loadPacks();
   closeSide();
 }
-document.querySelectorAll(".snav button").forEach(b=>b.onclick=()=>openSettings(b.dataset.t));
+document.querySelectorAll(".snav button[data-t]").forEach(b=>b.onclick=()=>openSettings(b.dataset.t));
 $("sclose").onclick=()=>{$("settings").hidden=true};
 $("settings").addEventListener("mousedown",e=>{if(e.target===$("settings"))$("settings").hidden=true});
-$("pill").onclick=()=>openSettings("billing");
+$("pill").onclick=goSub;
+$("gosub").onclick=goSub;
 
 function showLimit(){
   const u=(me&&me.usage)||{};
@@ -1370,8 +1368,7 @@ function showLimit(){
 }
 $("lclose").onclick=()=>{$("limit").hidden=true};
 $("limit").addEventListener("mousedown",e=>{if(e.target===$("limit"))$("limit").hidden=true});
-$("lbuy").onclick=()=>{$("limit").hidden=true;openSettings("billing")};
-$("lcode").onclick=()=>{$("limit").hidden=true;openSettings("billing");setTimeout(()=>{if(!$("codein").offsetParent)return;$("codein").focus()},60)};
+$("lbuy").onclick=goSub;
 
 function showAge(){
   $("agebox").hidden=false;
@@ -1439,29 +1436,33 @@ function applyUsage(){
   $("uplan").textContent=premium?"Unlimited":tk.toLocaleString()+" tokens";
   $("uplan").classList.toggle("pro",premium);
   $("utext").textContent=premium?"Unlimited usage":(limited?"Out of usage":used+" of "+lim+" free usage used");
-  $("ustatus").textContent=premium?"Your account has no usage limits.":(limited?"Free usage resets in "+left()+", or buy tokens to keep going.":(tk?tk.toLocaleString()+" tokens are used after your free usage.":"You can keep chatting."));
+  $("ustatus").textContent=premium?"Your account has no usage limits.":(limited?"Free usage resets in "+left()+", or get Premium to keep going.":(tk?tk.toLocaleString()+" tokens are used after your free usage.":"You can keep chatting."));
   $("uh1").textContent="Free accounts get "+lim+" free usage points. A normal chat message costs 1, and big code updates cost more (about 1 point per 25 lines of code, up to 30). When they run out, tokens you bought are used. With no tokens left, your next wait is "+(u.nextWaitHours||1)+(u.nextWaitHours===1?" hour":" hours")+".";
   const ai=limited&&u.kind==="ai"&&u.note;
   $("unotebox").hidden=!ai;
   if(ai)$("unote").textContent=u.note;
   $("pill").hidden=premium;
   const tt=tk?tk.toLocaleString()+' tokens &middot; ':"";
-  $("pill").innerHTML=limited?'<span class="long">Out of usage &middot; resets in '+left()+' &middot; </span><b>Buy tokens</b>':'<span class="long">'+used+'/'+lim+' free used &middot; '+tt+'</span><b>Tokens</b>';
-  $("planname").textContent=premium?"Unlimited":tk.toLocaleString()+" tokens";
+  $("pill").innerHTML=limited?'<span class="long">Out of usage &middot; resets in '+left()+' &middot; </span><b>Get Premium</b>':'<span class="long">'+used+'/'+lim+' free used &middot; '+tt+'</span><b>Get Premium</b>';
+  $("planname").textContent=premium?"Premium":"Free";
   $("planname").classList.toggle("pro",premium);
-  $("plansub").textContent=premium?"No usage limits":"Used after your free usage runs out";
+  $("tokname").textContent=tk.toLocaleString()+" tokens";
+  $("stag").textContent=premium?"Premium":"Free";
+  $("stag").classList.toggle("pro",premium);
+  $("plansub").textContent=premium?"No usage limits, every model unlocked":"Limited free usage";
+  $("subtext").textContent=premium?"Your account has no usage limits. Open the subscription page to see your plan.":"Get Premium for unlimited messages and premium models, buy tokens, or enter a code on the subscription page.";
+  $("gosub").textContent=premium?"View subscription":"Go to subscription";
   paintInput();
 }
 function applyMe(){
   premium=!!(me.paid||me.networkUnlocked);
   me.shown=me.displayName||me.name||(me.email||"").split("@")[0]||"there";
   $("semail").textContent=me.email||"";
+  $("sname").textContent=me.shown;
   $("sage").textContent=me.age||"Not set";
   $("fname").value=me.displayName||me.name||"";
   paintAv($("bigav"));paintAv($("rbadge"));
   $("r-up").hidden=premium;
-  $("payarea").hidden=premium;
-  $("paid").hidden=!premium;
   greet();
   applyUsage();
   if(window.Learn&&mode==="learn")Learn.sync(mode);
@@ -1499,57 +1500,6 @@ $("photo").onchange=e=>{
   im.src=url;
 };
 
-async function loadPacks(){
-  if(packsLoaded)return;
-  try{
-    const r=await api("/api/tokens"),d=await r.json();
-    const box=$("packs");
-    box.innerHTML="";
-    (d.packs||[]).forEach(p=>{
-      const row=document.createElement("div");
-      row.className="srow";
-      const l=document.createElement("div");
-      const t=document.createElement("div");
-      t.className="sl";
-      t.textContent=p.tokens.toLocaleString()+" tokens";
-      const s=document.createElement("small");
-      s.textContent="$"+(p.cents/100).toFixed(2)+" one-time";
-      l.appendChild(t);
-      l.appendChild(s);
-      const b=document.createElement("button");
-      b.type="button";
-      b.className="b2";
-      b.textContent="Buy";
-      b.onclick=()=>buyPack(p.id,b);
-      row.appendChild(l);
-      row.appendChild(b);
-      box.appendChild(row);
-    });
-    packsLoaded=true;
-  }catch(e){
-    if(e.message!=="auth")$("payerr").textContent="Could not load token packs."
-  }
-}
-async function buyPack(id,b){
-  const er=$("payerr");
-  er.textContent="";
-  b.disabled=true;
-  try{
-    const r=await api("/api/tokens/checkout",{method:"POST",headers:JSONH,body:JSON.stringify({pack:id})});
-    const d=await r.json().catch(()=>({}));
-    if(d.url){location.href=d.url;return}
-    er.textContent="Could not start checkout. Try again.";
-  }catch(e){
-    if(e.message!=="auth")er.textContent="Could not reach the server.";
-  }finally{
-    b.disabled=false;
-  }
-}
-$("codebtn").onclick=async()=>{
-  const r=await api("/api/network-unlock",{method:"POST",headers:JSONH,body:JSON.stringify({code:$("codein").value})});
-  if(r.ok){$("codeerr").textContent="";await refreshMe();loadModels()}
-  else $("codeerr").textContent="That code isn't valid.";
-};
 function pollTokens(){
   const before=(me&&me.usage&&me.usage.tokens)||0;
   let n=0;
@@ -1620,7 +1570,7 @@ async function loadModels(){
     }
     b.onclick=async()=>{
       panel.hidden=true;
-      if(x.locked){openSettings("billing");return}
+      if(x.locked){goSub();return}
       const s=await api("/api/set-model",{method:"POST",headers:JSONH,body:JSON.stringify({model:x.id})});
       if(s.ok){
         await loadModels();
@@ -1932,7 +1882,7 @@ async function send(){
     }
     if(r.status===402){
       um.remove();
-      add("assistant","That model is Premium. Pick a free model or unlock Premium in Tokens.");
+      add("assistant","That model is Premium. Pick a free model or get Premium on the subscription page.");
       return;
     }
     if(!r.ok){const ed=await r.json().catch(()=>({}));add("assistant","Something went wrong."+(ed.detail?"\n\n"+ed.detail:(ed.error?"\n\n"+ed.error:"")));return}
