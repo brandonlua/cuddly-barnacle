@@ -50,3 +50,17 @@ th{color:var(--text);font-weight:600}
   .doc{padding:20px 18px 32px}
   .doc h1{font-size:30px}
 }
+:root{--bg:#fbfaf7;--rail:#fbfaf7;--panel:#ffffff;--hover:#ebe8e1;--line:#e3e0d8}
+:root[data-theme="dark"]{--bg:#161616;--rail:#161616;--panel:#1d1d1d;--hover:#262626;--line:#2a2a2a}
+body{background:var(--bg)}
+#shell{margin:0;border:0;border-left:1px solid var(--line);border-radius:0;background:var(--bg)}
+header{min-height:58px;padding:10px 18px;border-bottom:1px solid var(--line)}
+.modes{background:none;border-radius:999px;padding:3px}
+.modes a{border-radius:999px;padding:6px 16px}
+.modes a.on{background:var(--text);color:var(--bg)}
+.doc h1{font:600 30px/1.25 Inter,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.025em}
+.tw{border-radius:16px}
+.btn{border-radius:999px;background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
+.doc a.btn{color:var(--bg)}
+.btn:hover{background:var(--text);opacity:.88}
+@media(max-width:760px){#shell{border-left:0}.doc h1{font-size:26px}}

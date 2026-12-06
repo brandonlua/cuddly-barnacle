@@ -87,7 +87,28 @@
     ".lstat b{font-size:20px}"+
     "@keyframes lup{from{transform:translateY(100%)}to{transform:none}}"+
     "@media(max-width:760px){.lq{margin:6px 12px 0;padding:24px 16px;border-radius:24px}.lbar{padding:12px 14px 8px;gap:10px}.lfoot{padding:14px 12px 16px}.lbtn{min-width:0;flex:1;padding:13px 16px}}"+
-    "@media(prefers-reduced-motion:reduce){.lpanel{animation:none}.ld{transition:none}}";
+    "@media(prefers-reduced-motion:reduce){.lpanel{animation:none}.ld{transition:none}}"+
+    "#learn{background-image:none}"+
+    ".lt{font:600 28px/1.25 Inter,sans-serif;letter-spacing:-.025em}"+
+    ".lopt{border:1px solid var(--line);border-radius:16px;padding:13px 16px}"+
+    ".lopt.on{border-color:var(--text)}"+
+    ".lnode{width:64px;height:64px;border:2px solid var(--line);box-shadow:none;background:var(--text);color:var(--bg)}"+
+    ".lnode.done{background:var(--panel);color:var(--text);border-color:var(--text)}"+
+    ".lnode.lock{background:var(--panel);color:var(--faint);border-color:var(--line)}"+
+    ".lnode:hover:not(:disabled){border-color:var(--accent)}"+
+    ".lpath{gap:18px}"+
+    ".lq{border:1px solid var(--line);border-radius:22px;background:var(--panel)}"+
+    ".ld{height:6px}"+
+    ".ld.on{background:var(--text)}"+
+    ".ld.cur{background:var(--accent)}"+
+    ".lbtn{border-width:1px}"+
+    ".lpanel{border-radius:22px 22px 0 0;border-top-width:1px}"+
+    ".ltog,.lstat,.lexp{border-width:1px}"+
+    ".chip{border:1px solid var(--line);color:var(--text);background:var(--bg)}"+
+    ".chip:hover{border-color:var(--accent)}"+
+    ".lline{border-width:1px}"+
+    ".lcode{border-width:1px}"+
+    ".lxp,.lback{border-width:1px}";
   let root=null,tp="",view="",run=null,store={};
   try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
 
