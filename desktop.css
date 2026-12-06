@@ -23,3 +23,5 @@ html.is-desktop #side .newb:hover{background:var(--hover)!important}
 html.is-desktop *:has(> * > #in){background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.is-desktop *:has(> #in){background:rgba(14,14,14,.62)!important;backdrop-filter:blur(20px) saturate(1.15)!important;-webkit-backdrop-filter:blur(20px) saturate(1.15)!important;border-color:rgba(255,255,255,.14)!important}
 html.is-desktop #in{background:transparent!important}
+html.is-desktop *:has(> #in){background:rgba(20,20,20,.36)!important;backdrop-filter:blur(22px) saturate(1.15)!important;-webkit-backdrop-filter:blur(22px) saturate(1.15)!important;border-color:rgba(255,255,255,.14)!important}
+html.is-desktop #main{background:rgba(20,20,20,.36)!important;backdrop-filter:blur(22px) saturate(1.15)!important;-webkit-backdrop-filter:blur(22px) saturate(1.15)!important}

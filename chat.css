@@ -494,3 +494,5 @@ header{padding-top:max(10px,env(safe-area-inset-top))}
 .conv.on{background:var(--hover);color:var(--text)}
 .vall{padding:8px 12px;font-size:13px}
 .shd b{font-size:13.5px}
+#side .newb{background:transparent!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important;padding:8px 12px!important}
+#side .newb:hover{background:var(--hover)!important}
