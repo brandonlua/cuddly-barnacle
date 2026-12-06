@@ -1,0 +1,4 @@
+html.is-desktop .sfoot{background:transparent!important;border:0!important;padding:10px 12px!important}
+html.is-desktop #acct{width:fit-content!important;max-width:calc(100% - 8px)!important;padding:12px 16px!important;border-radius:14px!important;background:var(--panel)!important;gap:10px!important}
+html.is-desktop [role="menu"],html.is-desktop [class*="amenu"],html.is-desktop [class*="acctmenu"],html.is-desktop [class*="umenu"],html.is-desktop #amenu,html.is-desktop #acct-menu{padding:4px!important}
+html.is-desktop [role="menu"] button,html.is-desktop [role="menu"] [class*="item"],html.is-desktop [class*="amenu"] button,html.is-desktop [class*="acctmenu"] button,html.is-desktop [class*="umenu"] button,html.is-desktop #amenu button,html.is-desktop #acct-menu button{padding-top:5px!important;padding-bottom:5px!important;min-height:0!important;line-height:1.2!important}
