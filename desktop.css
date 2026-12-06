@@ -25,3 +25,7 @@ html.is-desktop *:has(> #in){background:rgba(14,14,14,.62)!important;backdrop-fi
 html.is-desktop #in{background:transparent!important}
 html.is-desktop *:has(> #in){background:rgba(20,20,20,.36)!important;backdrop-filter:blur(22px) saturate(1.15)!important;-webkit-backdrop-filter:blur(22px) saturate(1.15)!important;border-color:rgba(255,255,255,.14)!important}
 html.is-desktop #main{background:rgba(20,20,20,.36)!important;backdrop-filter:blur(22px) saturate(1.15)!important;-webkit-backdrop-filter:blur(22px) saturate(1.15)!important}
+html.is-desktop{--glass:rgba(20,20,20,.36)}
+html.is-desktop #main,html.is-desktop *:has(> #in){background:var(--glass)!important;backdrop-filter:blur(22px) saturate(1.15)!important;-webkit-backdrop-filter:blur(22px) saturate(1.15)!important}
+html.is-desktop *:has(> * > #in),html.is-desktop *:has(> * > * > #in):not(#main):not(#app):not(#shell){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+html.is-desktop #in{background:transparent!important}
