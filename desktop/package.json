@@ -21,21 +21,42 @@
   },
   "build": {
     "appId": "uk.gbubemi.asaplimo",
-    "protocols": [{ "name": "asaplimo", "schemes": ["asaplimo"] }],
+    "protocols": [
+      {
+        "name": "asaplimo",
+        "schemes": [
+          "asaplimo"
+        ]
+      }
+    ],
     "productName": "asaplimo",
-    "files": ["main.js", "preload.js", "build/icon.png"],
-    "directories": { "buildResources": "build" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "build/icon.png"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
     "win": {
       "icon": "build/icon.png",
       "artifactName": "asaplimo-windows-setup.${ext}"
     },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
     "linux": {
       "icon": "build/icon.png",
       "category": "Utility",
       "maintainer": "Mitchell Akambe <akambemitchell@gmail.com>",
       "synopsis": "asaplimo desktop app",
       "artifactName": "asaplimo-linux-x64.${ext}"
+    },
+    "rpm": {
+      "fpm": [
+        "--rpm-rpmbuild-define=_build_id_links none"
+      ]
     }
   }
 }

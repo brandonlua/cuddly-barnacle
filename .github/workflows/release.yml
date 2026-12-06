@@ -42,7 +42,10 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools
         working-directory: .
       - run: npm install
-      - run: npm run build:linux
+      - run: npx electron-builder --linux AppImage deb pacman --publish never
+      # rpm is built on its own so a problem with it can never block the other files
+      - run: npx electron-builder --linux rpm --publish never
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
           name: linux
@@ -51,6 +54,7 @@ jobs:
             desktop/dist/asaplimo-linux-x64.deb
             desktop/dist/asaplimo-linux-x64.rpm
             desktop/dist/asaplimo-linux-x64.pacman
+          if-no-files-found: warn
 
   release:
     # Only tags become releases (the update popup reads the latest release tag).
