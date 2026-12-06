@@ -520,3 +520,5 @@ header{padding-top:max(10px,env(safe-area-inset-top))}
 #sugg .schips button:hover{color:var(--text);background:var(--hover)}
 #main{position:relative}
 #main.empty>header{z-index:2}
+#main{position:relative}
+#main.empty>header{z-index:2}
