@@ -101,3 +101,41 @@ if(chip.hidden)img.removeAttribute("src");
 else strip();
 }).observe(chip,{attributes:true,attributeFilter:["hidden"]});
 })();
+(function(){
+var thread=document.getElementById("thread"),fi=document.getElementById("file"),x=document.getElementById("chipx");
+if(!thread)return;
+var last=null;
+var read=function(f){
+if(!f||!/^image\//.test(f.type))return;
+var r=new FileReader();
+r.onload=function(){last=r.result};
+r.readAsDataURL(f);
+};
+if(fi)fi.addEventListener("change",function(){read(fi.files&&fi.files[0])},true);
+document.addEventListener("paste",function(e){read(e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0])},true);
+document.addEventListener("drop",function(e){read(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])},true);
+if(x)x.addEventListener("click",function(){last=null},true);
+var fix=function(root){
+if(!last||!root||root.nodeType!==1)return;
+var els=[root].concat(Array.prototype.slice.call(root.querySelectorAll("*")));
+for(var i=0;i<els.length;i++){
+var el=els[i];
+if(el.children.length||el.tagName==="IMG")continue;
+var t=el.textContent;
+if(t.trim()==="(image)"||/\[image attached\]/.test(t)){
+var rest=t.replace("(image)","").replace(/\s*\[image attached\]/g,"").trim();
+var im=document.createElement("img");
+im.className="msgimg";
+im.alt="";
+im.src=last;
+el.textContent=rest;
+el.insertBefore(im,el.firstChild);
+last=null;
+return;
+}
+}
+};
+new MutationObserver(function(ms){
+ms.forEach(function(m){m.addedNodes.forEach(fix)});
+}).observe(thread,{childList:true,subtree:true});
+})();
