@@ -496,3 +496,25 @@ header{padding-top:max(10px,env(safe-area-inset-top))}
 .shd b{font-size:13.5px}
 #side .newb{background:transparent!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important;padding:8px 12px!important}
 #side .newb:hover{background:var(--hover)!important}
+#main>header,#main>header::after,#main>header::before{border-bottom:0!important;box-shadow:none!important}
+#msgs{border-top:0!important}
+#modes{position:relative}
+#modes .mpill{position:absolute;left:0;top:0;border-radius:999px;background:var(--text);transition:transform .32s cubic-bezier(.4,0,.2,1),width .32s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:0}
+#modes button{position:relative;z-index:1;background:transparent!important;transition:color .25s,background-position .5s}
+#modes button.on{color:var(--bg)!important}
+#modes button:not(.on):hover{background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.12) 40%,rgba(255,255,255,.04) 60%,transparent 100%)!important;background-size:220% 100%!important;animation:mgrad .9s ease forwards;border-radius:999px}
+@keyframes mgrad{from{background-position:120% 0}to{background-position:-20% 0}}
+#sugg{display:none}
+#main.empty{justify-content:center}
+#main.empty>header{position:absolute;top:0;left:0;right:0}
+#main.empty #msgs{flex:none;overflow:visible;min-height:0}
+#main.empty #hello{position:static;height:auto;padding:0 0 22px}
+#main.empty #inwrap{position:static;flex:none}
+#main.empty .formwrap{padding:6px;border-radius:26px;background:rgba(255,255,255,.03)}
+#main.empty #sugg{display:block;max-width:760px;margin:14px auto 0;padding:0 16px}
+#sugg .slinks{display:flex;gap:16px;padding:0 10px 18px}
+#sugg .slinks button{color:var(--dim);font-size:13px;padding:4px 6px;border-radius:8px}
+#sugg .slinks button:hover{color:var(--text);background:var(--hover)}
+#sugg .schips{display:flex;flex-wrap:wrap;gap:8px}
+#sugg .schips button{padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-size:14px;background:transparent}
+#sugg .schips button:hover{color:var(--text);background:var(--hover)}
