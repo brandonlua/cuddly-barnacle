@@ -11,3 +11,7 @@ html.is-desktop #in{background:transparent!important}
 html.is-desktop #side .newb,html.is-desktop #side>button{background:transparent!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important;padding:8px 12px!important}
 html.is-desktop #side .newb:hover,html.is-desktop #side>button:hover{background:var(--hover)!important}
 html.is-desktop #plus-menu,html.is-desktop #model-panel,html.is-desktop #effort-panel,html.is-desktop #lang-panel,html.is-desktop #pmenu{background:rgba(16,18,28,.82)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;border:1px solid var(--edge)!important}
+html.is-desktop{--glass:rgba(10,14,30,.16);--glass-side:rgba(8,10,20,.62);--glass-in:rgba(16,20,38,.55);--edge:rgba(140,155,255,.28)}
+html.is-desktop #main{background:var(--glass)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.is-desktop #side{background:var(--glass-side)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+html.is-desktop #form{background:var(--glass-in)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important;border:1px solid var(--edge)!important}
