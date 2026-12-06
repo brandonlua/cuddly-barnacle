@@ -68,12 +68,27 @@
     return d;
   }
 
-  function groupEl(step) {
+  function fmtTime(sec) {
+    return sec < 60 ? sec + "s" : Math.floor(sec / 60) + "m " + (sec % 60) + "s";
+  }
+
+  function groupEl(step, running) {
     var g = document.createElement("details");
     g.className = "act agrp";
     var s = document.createElement("summary");
     var t = document.createElement("span");
     t.textContent = "Running a command…";
+    if (running) {
+      var started = Date.now();
+      g._iv = setInterval(function () {
+        if (g.dataset.done || !g.isConnected) {
+          clearInterval(g._iv);
+          return;
+        }
+        var sec = Math.floor((Date.now() - started) / 1000);
+        if (sec >= 20) t.textContent = "Running a command · " + fmtTime(sec);
+      }, 1000);
+    }
     s.appendChild(t);
     s.insertAdjacentHTML("beforeend", chev());
     g.appendChild(s);
@@ -111,6 +126,8 @@
     }
     var g = step.closest(".agrp");
     if (g) {
+      g.dataset.done = "1";
+      clearInterval(g._iv);
       var gt = g.querySelector("summary > span");
       gt.textContent = status === "denied" ? "Command denied" : ok ? "Ran a command" : "Command failed";
     }
@@ -148,7 +165,7 @@
       args[1] = text.replace(RUN_ALL, "").trim() || "\u200b";
       var el = origAdd.apply(this, args);
       var bub = el && el.querySelector ? el.querySelector(".bub") : null;
-      if (bub) bub.insertBefore(groupEl(stepEl(cmd, title)), bub.firstChild);
+      if (bub) bub.insertBefore(groupEl(stepEl(cmd, title), live && !!cmd), bub.firstChild);
       if (live && cmd) setTimeout(function () { runAndContinue(cmd); }, 0);
       return el;
     }

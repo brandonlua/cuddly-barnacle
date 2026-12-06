@@ -36,12 +36,13 @@
   }
 
   /* ---------- catalog ---------- */
-  var CATS = ["Productivity", "Builders", "Learning", "Writing", "System", "Custom"];
+  var CATS = ["Productivity", "Builders", "Learning", "Writing", "Creative", "System", "Custom"];
   var CATDESC = {
     Productivity: "Plugins and skills that keep your stuff organized.",
     Builders: "For people who write code, run git and ship projects.",
     Learning: "Tutors and explainers that teach instead of just answering.",
     Writing: "Drafting, tone and clarity.",
+    Creative: "Make images and video with AI.",
     System: "Work with your own computer (desktop app).",
     Custom: "Skills you created."
   };
@@ -55,7 +56,8 @@
     { id: "study-tutor", type: "skill", cat: "Learning", name: "Study Tutor", desc: "Teaches step by step and checks you understood with a short question.", icon: "book", instructions: "Teach step by step with simple examples. After each small step, ask one short question to check understanding before moving on." },
     { id: "eli5", type: "skill", cat: "Learning", name: "Explain Simply", desc: "Starts with an everyday analogy, then adds detail.", icon: "spark", instructions: "Explain things in very simple words. Start with an everyday analogy, then add detail only if the user wants more." },
     { id: "concise", type: "skill", cat: "Writing", name: "Short & Direct", desc: "Keeps answers brief, no filler.", icon: "pen", instructions: "Keep answers short and direct. No filler or repeated points. Use bullets only when listing things." },
-    { id: "email-drafter", type: "skill", cat: "Writing", name: "Email Drafter", desc: "Ready-to-send drafts with a subject line and a shorter alternative.", icon: "mail", instructions: "When asked to write a message or email, produce a ready-to-send draft with a subject line in a friendly professional tone, then offer one shorter alternative." }
+    { id: "email-drafter", type: "skill", cat: "Writing", name: "Email Drafter", desc: "Ready-to-send drafts with a subject line and a shorter alternative.", icon: "mail", instructions: "When asked to write a message or email, produce a ready-to-send draft with a subject line in a friendly professional tone, then offer one shorter alternative." },
+    { id: "higgsfield", type: "skill", cat: "Creative", name: "Higgsfield Prompts", desc: "Writes strong prompts for Higgsfield image and video generation.", icon: "spark", instructions: "The user makes images and videos with Higgsfield. When they describe an idea, write a ready-to-paste Higgsfield prompt covering subject, setting, lighting, camera angle and movement, lens, style and mood. For video, add the motion and a duration. Keep each prompt under 120 words and offer two variations." }
   ];
 
   /* ---------- state ---------- */
