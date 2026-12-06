@@ -19,27 +19,54 @@ setTimeout(place,300);
 }
 var main=document.getElementById("main"),thread=document.getElementById("thread"),wrap=document.getElementById("inwrap"),foot=wrap&&wrap.querySelector(".foot"),inp=document.getElementById("in");
 if(!main||!thread||!wrap||!foot)return;
-var s=document.createElement("div");
-s.id="sugg";
+var ico=function(d){return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
 var links=document.createElement("div");
-links.className="slinks";
+links.id="sugg";
 var pl=document.createElement("button");
 pl.type="button";
-pl.textContent="Plugins";
+pl.innerHTML=ico('<path d="M9 2v5M15 2v5M7 7h10v4a5 5 0 01-10 0zM12 16v6"/>')+"Plugins";
 pl.onclick=function(){var b=document.getElementById("new-plug");if(b)b.click()};
 links.appendChild(pl);
-var row=document.createElement("div");
-row.className="schips";
-["Fix a bug in my code","Explain a concept simply","Plan my week","Write an email"].forEach(function(t){
+wrap.insertBefore(links,foot);
+var chips=document.createElement("div");
+chips.id="chips";
+[
+["Fix a bug in my code",'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>'],
+["Explain a concept simply",'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>'],
+["Plan my week",'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>'],
+["Write an email",'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/>']
+].forEach(function(x){
 var c=document.createElement("button");
 c.type="button";
-c.textContent=t;
-c.onclick=function(){inp.value=t+" ";inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus()};
-row.appendChild(c);
+c.innerHTML=ico(x[1])+x[0];
+c.onclick=function(){inp.value=x[0]+" ";inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus()};
+chips.appendChild(c);
 });
-s.append(links,row);
-wrap.insertBefore(s,foot);
-var sync=function(){main.classList.toggle("empty",thread.children.length===0)};
+main.appendChild(chips);
+var prevTop=null;
+var isEmpty=function(){var l=document.getElementById("learn");return thread.children.length===0&&(!l||l.hidden)};
+var sync=function(){
+var e=isEmpty(),was=main.classList.contains("empty");
+if(e===was){if(e)prevTop=wrap.getBoundingClientRect().top;return}
+if(e){
+main.classList.add("empty");
+prevTop=null;
+setTimeout(function(){if(main.classList.contains("empty"))prevTop=wrap.getBoundingClientRect().top},800);
+return;
+}
+var from=prevTop;
+main.classList.remove("empty");
+if(from===null)return;
+var d=from-wrap.getBoundingClientRect().top;
+if(!d||Math.abs(d)>innerHeight)return;
+wrap.style.transition="none";
+wrap.style.transform="translateY("+d+"px)";
+wrap.getBoundingClientRect();
+wrap.style.transition="transform .45s cubic-bezier(.2,.8,.2,1)";
+wrap.style.transform="";
+setTimeout(function(){wrap.style.transition=""},520);
+};
 sync();
-new MutationObserver(sync).observe(thread,{childList:true});
+new MutationObserver(sync).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+addEventListener("resize",function(){if(main.classList.contains("empty"))prevTop=wrap.getBoundingClientRect().top});
 })();
