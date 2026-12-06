@@ -1,0 +1,36 @@
+{
+  "name": "asaplimo-desktop",
+  "productName": "asaplimo",
+  "version": "1.1.0",
+  "description": "Desktop app for asaplimo",
+  "main": "main.js",
+  "author": {
+    "name": "Mitchell Akambe",
+    "email": "akambemitchell@gmail.com"
+  },
+  "homepage": "https://gbubemi.uk",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis",
+    "build:linux": "electron-builder --linux AppImage pacman"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "uk.gbubemi.asaplimo",
+    "protocols": [{ "name": "asaplimo", "schemes": ["asaplimo"] }],
+    "productName": "asaplimo",
+    "files": ["main.js", "preload.js", "build/icon.png"],
+    "directories": { "buildResources": "build" },
+    "win": { "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "maintainer": "Mitchell Akambe <akambemitchell@gmail.com>"
+    }
+  }
+}
