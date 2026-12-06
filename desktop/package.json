@@ -11,13 +11,13 @@
   "homepage": "https://gbubemi.uk",
   "license": "UNLICENSED",
   "scripts": {
-    "start": "electron .",
+    "start": "electron . --no-sandbox",
     "build:win": "electron-builder --win nsis --publish never",
     "build:linux": "electron-builder --linux AppImage deb rpm pacman --publish never",
     "build:mac": "electron-builder --mac dmg --x64 --arm64 --publish never"
   },
   "devDependencies": {
-    "electron": "^33.0.0",
+    "electron": "^33.4.11",
     "electron-builder": "^25.0.0"
   },
   "build": {
@@ -68,5 +68,8 @@
       ],
       "artifactName": "asaplimo-mac-${arch}.${ext}"
     }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
   }
 }

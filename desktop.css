@@ -13,3 +13,5 @@ html.is-desktop .m.user .ub{background:rgba(255,255,255,.11)}
 html.is-desktop .modes{background:rgba(8,8,8,.35)}
 html.is-desktop .newb{background:rgba(255,255,255,.05)}
 html.is-desktop #learn{background-image:none}
+html.is-desktop #composer,html.is-desktop #box,html.is-desktop #inputbox,html.is-desktop #inputwrap,html.is-desktop #form,html.is-desktop .composer,html.is-desktop .inputbox,html.is-desktop .input-wrap,html.is-desktop .box{background:rgba(255,255,255,.1)!important;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-color:rgba(255,255,255,.2)!important}
+html.is-desktop #composer textarea,html.is-desktop #box textarea,html.is-desktop .composer textarea,html.is-desktop textarea{background:transparent!important}
