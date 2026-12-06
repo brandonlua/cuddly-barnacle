@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>asaplimo</title>
 <link rel="icon" type="image/png" href="icons/logo.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -42,10 +42,8 @@ svg{flex-shrink:0}
 #q{width:100%;margin:10px 0 0;padding:8px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;outline:none;font-size:14px}
 #list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:1px;margin-top:8px}
 .lbl{color:var(--faint);font-size:12.5px;font-weight:500;padding:18px 10px 6px}
-.conv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;color:var(--text);font-size:14px}
-.conv svg{display:none}
-.conv .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.conv .ago{color:var(--faint);font-size:12px}
+.conv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:2px 4px 2px 10px;border-radius:10px;color:var(--text);font-size:14px}
+.conv .t{flex:1;min-width:0;text-align:left;padding:6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit;font:inherit}
 .conv.on{background:var(--hover)}
 #cal{flex:1;overflow:auto;margin-top:4px}
 .calh{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 10px}
@@ -109,8 +107,6 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 .pcard .dt{display:flex;flex-direction:column;min-width:0;line-height:1.35}
 .pcard .dt b{font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcard .dt small{color:var(--faint);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pcard .px{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--dim);display:grid;place-items:center;font-size:13px;line-height:1}
-.pcard .px:hover{color:var(--text);background:var(--hover)}
 #pchips{display:flex;flex-wrap:wrap;gap:12px;padding:8px 8px 10px}
 .dcard{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;text-align:left;margin:.4em 0 1em;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:background .12s,border-color .12s}
 .dcard:hover{background:var(--hover)}
@@ -181,10 +177,11 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 .cbody pre{flex:1;padding-right:18px;font:13px/1.8 "JetBrains Mono",monospace;color:var(--codefg);white-space:pre}
 .cbody pre code{background:none;border:0;padding:0;color:inherit;font:inherit}
 .th,.act{margin:0 0 12px}
-.th summary,.act summary{list-style:none;display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 6px;border-radius:999px;cursor:pointer;color:var(--faint);font-size:13.5px;user-select:none;transition:color .12s,background .12s}
+.th summary,.act summary{list-style:none;display:inline-flex;align-items:center;gap:7px;padding:5px 4px;border-radius:999px;cursor:pointer;color:var(--faint);font-size:13.5px;user-select:none;transition:color .12s}
 .th summary::-webkit-details-marker,.act summary::-webkit-details-marker{display:none}
-.th summary:hover,.act summary:hover{color:var(--dim);background:var(--hover)}
-.th summary svg:first-child{width:14px;height:14px}
+.th summary:hover,.act summary:hover{color:var(--dim)}
+.th summary:hover span,.act summary:hover span{background:linear-gradient(90deg,var(--faint),var(--text),var(--faint));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gshift 1.4s linear infinite}
+@keyframes gshift{from{background-position:200% 0}to{background-position:0 0}}
 .th .chev,.act .chev{width:13px;height:13px;transform:rotate(-90deg);transition:transform .15s}
 .th[open] .chev,.act[open] .chev{transform:none}
 .th[open] summary,.act[open] summary{color:var(--dim)}
@@ -344,14 +341,96 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
   .spane{padding:4px 16px 24px}
   .scard .srow{flex-wrap:wrap}
   #panel{position:fixed;inset:0;z-index:40;width:100%;border-left:0}
-  #pexp{display:none}
   #think span{display:none}
   #think{padding:0 9px}
   .simb{height:440px}
   #inwrap{padding:0 10px 10px}
   #thread{padding:14px 12px 24px}
 }
-@media(prefers-reduced-motion:reduce){#side{transition:none}.dots i{animation:none}.th .chev,.act .chev,.th summary,.act summary,.bar i{transition:none}.simload{animation:none}}
+@media(prefers-reduced-motion:reduce){#side{transition:none}.dots i{animation:none}.th .chev,.act .chev,.th summary,.act summary,.bar i{transition:none}.simload{animation:none}.th summary:hover span,.act summary:hover span{animation:none}}
+
+/* chat row dots + menu */
+.cdots{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--faint);opacity:0;flex-shrink:0}
+.conv:hover .cdots,.conv.on .cdots,.cdots:focus-visible{opacity:1}
+.cdots:hover{background:var(--line);color:var(--text)}
+@media(hover:none){.cdots{opacity:1}}
+.cmenu{position:fixed;z-index:100;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.pi.danger,.pi.danger svg{color:#e5604f}
+
+/* pasted text popup */
+.pmodal{width:100%;max-width:760px;height:min(640px,86dvh);background:var(--panel);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.pmh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.pmh b{font-weight:500}
+.pmh .b2{padding:6px 14px}
+.pmb{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;background:var(--code);padding:12px 0}
+.pmb pre{flex:1 0 auto;padding-right:18px;font:13px/1.8 "JetBrains Mono",monospace;color:var(--text);white-space:pre;tab-size:2}
+
+/* code side panel */
+:root{--hk:#a626a4;--hs:#50a14f;--hn:#0b8a9a;--hf:#4078f2;--ht:#c18401;--hc:#99968d}
+:root[data-theme="dark"]{--hk:#c678dd;--hs:#98c379;--hn:#56b6c2;--hf:#61afef;--ht:#e5a05b;--hc:#6f6e69}
+#pcode i{font-style:normal}
+.hk{color:var(--hk)}.hs{color:var(--hs)}.hn{color:var(--hn)}.hf{color:var(--hf)}.ht{color:var(--ht)}.hc{color:var(--hc)}
+.ptabs{display:flex;align-items:center;gap:6px;padding:8px 10px;min-height:52px;border-bottom:1px solid var(--line)}
+#ptabs{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+#ptabs::-webkit-scrollbar{display:none}
+.ptab{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 12px;border:1px solid transparent;border-radius:10px;color:var(--dim);font-size:13.5px;flex-shrink:0}
+.ptab:hover{background:var(--hover)}
+.ptab.on{background:var(--hover);border-color:var(--line);color:var(--text)}
+.ptn{color:inherit;padding:0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptx{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:var(--faint);font-size:15px;line-height:1;visibility:hidden}
+.ptab:hover .ptx,.ptab.on .ptx{visibility:visible}
+.ptx:hover{background:var(--line);color:var(--text)}
+.ptb{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:var(--dim);flex-shrink:0}
+.ptb:hover{background:var(--hover);color:var(--text)}
+#panel .phead{padding:12px 16px 10px;min-height:0;border:0}
+.ptt b{font-weight:500}
+.ptt span{color:var(--dim)}
+.psplit{border:0;background:var(--hover);border-radius:10px}
+.psplit>button{padding:7px 14px;font-weight:500}
+.psplit>button:first-child{border-right:0;border-radius:10px 0 0 10px}
+.psplit>button:nth-child(2){padding:7px 10px;color:var(--dim);border-radius:0 10px 10px 0}
+.psplit>button:hover{background:var(--line)}
+#pbody{background:var(--bg)}
+#pcode{position:relative;padding:8px 0;background:none}
+#pcode .gut,#pcode pre{position:relative;font:13px/24px "JetBrains Mono",monospace}
+#pcode .gut{padding:0 16px 0 20px}
+#pcode pre{color:var(--text)}
+.pline{position:absolute;left:0;right:0;height:24px;background:var(--hover);pointer-events:none}
+
+/* phone / resolution fixes */
+html{-webkit-text-size-adjust:100%}
+body{overflow:hidden;overscroll-behavior:none}
+#app{height:100vh;height:100dvh;width:100%;overflow:hidden}
+#shell,#main,#msgs,#thread,.m.assistant,.bub,.hc,.hl{min-width:0}
+#msgs{overflow-x:hidden}
+.bub .code,.bub pre{max-width:100%}
+.m.user .ub{max-width:92%}
+#in,.sin,#q{font-size:16px}
+header{padding-top:max(10px,env(safe-area-inset-top))}
+#inwrap{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#mname{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#model-panel,#lang-panel{max-width:calc(100vw - 24px)}
+.simb{height:min(500px,70dvh)}
+.lmodal,.smodal,.pmodal{max-height:92dvh}
+.hc{flex-wrap:wrap;justify-content:center}
+@media(max-width:760px){
+  .smodal{height:92dvh}
+  .pmodal{height:86dvh}
+  #panel{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:420px){
+  .modes button{padding:6px 10px;font-size:13px}
+  .modes button svg{display:none}
+  #lang{padding:7px 10px}
+  #pill{padding:5px 10px;font-size:12px}
+  #hello{padding:16px}
+  #hello h1{font-size:23px}
+  .tbtn{padding:8px 12px;font-size:14px}
+  #thread{gap:20px}
+  #mname{max-width:80px}
+  #model-btn{padding:6px}
+  .pcard{width:100%}
+}
 </style>
 </head>
 <body>
@@ -438,13 +517,20 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
       </div>
     </section>
     <aside id="panel" hidden>
+      <div class="ptabs">
+        <div id="ptabs"></div>
+        <button type="button" class="ptb" id="padd" aria-label="Open another file" title="Open another file"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <span class="hsp"></span>
+        <button type="button" class="ptb" id="pexp" aria-label="Expand" title="Expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg></button>
+        <button type="button" class="ptb" id="pclose" aria-label="Close" title="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
+      </div>
       <div class="phead">
+        <div class="ptt"><b id="ptitle"></b><span id="pext"></span></div>
+        <span class="hsp"></span>
         <div class="pseg" id="pseg">
           <button type="button" id="pb-view" aria-label="Preview" title="Preview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           <button type="button" id="pb-code" aria-label="Code" title="Code"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></button>
         </div>
-        <div class="ptt"><b id="ptitle"></b><span id="pext"></span></div>
-        <span class="hsp"></span>
         <div class="psplit">
           <button type="button" id="pcopy">Copy</button>
           <button type="button" id="pmore" aria-label="More options"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -452,12 +538,10 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
             <button type="button" class="pi" id="pdl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
           </div>
         </div>
-        <button class="icon" id="pexp" type="button" aria-label="Expand" title="Expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg></button>
-        <button class="icon" id="pclose" type="button" aria-label="Close" title="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div id="pbody">
         <div id="pview"></div>
-        <div id="pcode" class="cbody" hidden><div class="gut"></div><pre></pre></div>
+        <div id="pcode" class="cbody" hidden><div class="pline" hidden></div><div class="gut"></div><pre></pre></div>
       </div>
     </aside>
   </div>
@@ -588,6 +672,9 @@ const IC_THINK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stro
 const IC_BOOK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>';
 const IC_TERM='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M13 14h4"/></svg>';
 const IC_BAD='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>';
+const DOTS='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+const REPEAT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg>';
+const PENCIL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
 const LANGS=["Auto-detect","JavaScript","TypeScript","Python","HTML & CSS","Java","C#","C++","Go","Rust","PHP","Lua","Kotlin","Swift"];
 const TOPICS=["Java","C++","C","C#","Python","JavaScript","TypeScript","Rust","Go","Kotlin","Lua","SQL","HTML & CSS"];
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -740,19 +827,13 @@ function simAction(btn){
   else if(a==="copy")navigator.clipboard.writeText(s.content).then(()=>flash(btn)).catch(()=>{});
   else if(a==="full")setFull(el,!el.classList.contains("full"));
 }
-function pcardEl(content,rm){
+function pcardEl(content){
   const i=docs.push({title:"Pasted text",ext:"txt",content})-1;
   const n=content.split("\n").length;
   const d=document.createElement("div");
   d.className="pcard";d.dataset.doc=i;d.tabIndex=0;d.setAttribute("role","button");
   d.setAttribute("aria-label","Open pasted text");
   d.innerHTML='<span class="dic">'+FILEL+'</span><span class="dt"><b>Pasted text</b><small>'+n.toLocaleString()+' lines &middot; Click to open</small></span>';
-  if(rm){
-    const x=document.createElement("button");
-    x.type="button";x.className="px";x.setAttribute("aria-label","Remove");x.innerHTML="&times;";
-    x.onclick=e=>{e.stopPropagation();rm(d)};
-    d.appendChild(x);
-  }
   return d;
 }
 function parseUser(text){
@@ -940,19 +1021,28 @@ function add(role,text,thinking,time,sources,steps){
       u.textContent=rest;
       m.appendChild(u);
     }
+    m._full=text;m._rest=rest;m._pasted=pasted;
     const a=document.createElement("div");
     a.className="uact";
     if(time){const s=document.createElement("span");s.textContent=time;a.appendChild(s)}
-    const cb=document.createElement("button");
-    cb.type="button";cb.className="ucopy";cb.setAttribute("aria-label","Copy message");cb.innerHTML=COPY;
-    a.appendChild(cb);
+    [["copy",COPY,"Copy message"],["redo",REPEAT,"Resend"],["edit",PENCIL,"Edit"]].forEach(([k,ic,lb])=>{
+      const b=document.createElement("button");
+      b.type="button";b.className="ucopy";b.dataset.a=k;b.title=lb;b.setAttribute("aria-label",lb);b.innerHTML=ic;
+      a.appendChild(b);
+    });
     m.appendChild(a);
   }else{
-    m.innerHTML='<div class="bub">'+(thinking?'<details class="th"><summary>'+SPARK+'<span>Thought process</span>'+CHEV+'</summary><div class="tb"></div></details>':"")+render(text)+"</div>";
+    m.innerHTML='<div class="bub">'+(thinking?'<details class="th"><summary><span>Thought process</span>'+CHEV+'</summary><div class="tb"></div></details>':"")+render(text)+"</div>";
     if(thinking){
       const tb=m.querySelector(".th .tb");
       thinking.trim().split(/\n{2,}/).forEach(s=>{
-        tb.appendChild(stepRow(s.trim(),"ok",IC_THINK));
+        const r=document.createElement("div");
+        r.className="actr ok";
+        const sp=document.createElement("span");
+        sp.className="at";
+        sp.textContent=s.trim();
+        r.appendChild(sp);
+        tb.appendChild(r);
       });
     }
     const se=sourcesEl(sources);
@@ -979,27 +1069,127 @@ $("thread").addEventListener("click",e=>{
   const sb=e.target.closest(".simbtn");
   if(sb){simAction(sb);return}
   const dc=e.target.closest("[data-doc]");
-  if(dc){openViewer(+dc.dataset.doc);return}
+  if(dc){
+    if(dc.classList.contains("pcard"))openPaste(+dc.dataset.doc,dc);
+    else openViewer(+dc.dataset.doc);
+    return;
+  }
   const uc=e.target.closest(".ucopy");
-  if(uc){navigator.clipboard.writeText(uc.closest(".m")._raw||"").then(()=>flash(uc)).catch(()=>{});return}
+  if(uc){
+    const m=uc.closest(".m"),k=uc.dataset.a;
+    if(k==="redo")send(m._full);
+    else if(k==="edit")editMsg(m);
+    else navigator.clipboard.writeText(m._raw||"").then(()=>flash(uc)).catch(()=>{});
+    return;
+  }
   const btn=e.target.closest(".cp");
   if(!btn)return;
   const txt=btn.closest(".code").querySelector("pre").textContent;
   navigator.clipboard.writeText(txt).then(()=>flash(btn)).catch(()=>{});
 });
 $("pchips").addEventListener("click",e=>{
-  if(e.target.closest(".px"))return;
   const dc=e.target.closest("[data-doc]");
-  if(dc)openViewer(+dc.dataset.doc);
+  if(dc)openPaste(+dc.dataset.doc,dc);
 });
 document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("pcard")){
     e.preventDefault();
-    openViewer(+e.target.dataset.doc);
+    openPaste(+e.target.dataset.doc,e.target);
   }
 });
-let vdoc=null,vmode="preview";
+
+/* pasted text popup */
+function openPaste(i,card){
+  const d=docs[i];
+  if(!d)return;
+  const pending=pend.some(p=>p.el===card);
+  const msg=card.closest(".m.user");
+  const ov=document.createElement("div");
+  ov.className="overlay";
+  ov.style.zIndex=80;
+  ov.innerHTML='<div class="pmodal"><div class="pmh"><b>Pasted text</b><span class="hsp"></span><button type="button" class="b2" data-a="redo">Redo</button><button type="button" class="b2" data-a="del"'+(pending?"":" hidden")+'>Delete</button><button type="button" class="icon" data-a="x" aria-label="Close">&times;</button></div><div class="pmb"><div class="gut"></div><pre></pre></div></div>';
+  ov.querySelector(".gut").textContent=d.content.split("\n").map((x,n)=>n+1).join("\n");
+  ov.querySelector("pre").textContent=d.content;
+  document.body.appendChild(ov);
+  ov.onmousedown=e=>{if(e.target===ov)ov.remove()};
+  ov.onclick=e=>{
+    const b=e.target.closest("[data-a]");
+    if(!b)return;
+    const a=b.dataset.a;
+    ov.remove();
+    if(a==="del"){pend=pend.filter(p=>p.el!==card);card.remove();drawPend();upd()}
+    else if(a==="redo"){if(msg)send(msg._full);else send()}
+  };
+}
+function editMsg(m){
+  if(ended||limited)return;
+  inp.value=m._rest||"";
+  m._pasted.forEach(addPend);
+  grow();upd();inp.focus();
+}
+
+/* code side panel */
+let vdoc=null,vmode="preview",vtabs=[];
 function previewable(d){return WEBEXT.includes(d.ext)||d.ext==="md"||d.ext==="markdown"}
+const HLX=["java","js","mjs","ts","jsx","tsx","py","c","cpp","h","cs","go","rs","kt","lua","swift","php","json","sh","rb"];
+const KW=/^(abstract|assert|boolean|break|byte|case|catch|char|class|const|continue|default|do|double|else|enum|export|extends|false|final|finally|float|for|from|function|if|implements|import|in|instanceof|int|interface|let|long|new|null|package|private|protected|public|return|short|static|super|switch|this|throw|throws|true|try|var|void|while|def|elif|lambda|None|True|False|pass|async|await|fn|mut|pub|use|struct|impl|match|func|type|val|fun|object|local|end|then|and|or|not)$/;
+const HL_RE=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(\b\d[\d_.]*[fFdDlL]?\b)|([A-Za-z_$][\w$]*)(\s*\()?/g;
+const HL_RE_HASH=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(\b\d[\d_.]*[fFdDlL]?\b)|([A-Za-z_$][\w$]*)(\s*\()?/g;
+function hl(src,ext){
+  if(!HLX.includes(ext))return esc(src);
+  const re=new RegExp((["py","sh","rb"].includes(ext)?HL_RE_HASH:HL_RE).source,"g");
+  let out="",last=0,m;
+  while((m=re.exec(src))){
+    out+=esc(src.slice(last,m.index));
+    const c=m[1],s=m[2],n=m[3],w=m[4],p=m[5];
+    if(c)out+='<i class="hc">'+esc(c)+'</i>';
+    else if(s)out+='<i class="hs">'+esc(s)+'</i>';
+    else if(n)out+='<i class="hn">'+n+'</i>';
+    else if(KW.test(w))out+='<i class="hk">'+w+'</i>'+esc(p||"");
+    else if(p)out+='<i class="hf">'+w+'</i>'+esc(p);
+    else if(/^[A-Z]/.test(w))out+='<i class="ht">'+w+'</i>';
+    else out+=w;
+    last=re.lastIndex;
+  }
+  return out+esc(src.slice(last));
+}
+const moreFiles=()=>Array.from(document.querySelectorAll("#thread .dcard")).map(c=>+c.dataset.doc).filter(i=>!vtabs.includes(i));
+function paintTabs(){
+  const box=$("ptabs");
+  box.innerHTML="";
+  vtabs.forEach(i=>{
+    const d=docs[i];
+    const t=document.createElement("div");
+    t.className="ptab"+(d===vdoc?" on":"");
+    t.insertAdjacentHTML("beforeend",SI_CODE);
+    const n=document.createElement("button");
+    n.type="button";n.className="ptn";n.textContent=d.title;
+    n.onclick=()=>openViewer(i);
+    const x=document.createElement("button");
+    x.type="button";x.className="ptx";x.setAttribute("aria-label","Close tab");x.innerHTML="&times;";
+    x.onclick=e=>{e.stopPropagation();closeTab(i)};
+    t.appendChild(n);
+    t.appendChild(x);
+    box.appendChild(t);
+  });
+  $("padd").hidden=!moreFiles().length;
+}
+function closeTab(i){
+  const k=vtabs.indexOf(i);
+  vtabs.splice(k,1);
+  if(!vtabs.length){closePanel();return}
+  if(docs[i]===vdoc)openViewer(vtabs[Math.max(0,k-1)]);
+  else paintTabs();
+}
+$("padd").onclick=()=>{const l=moreFiles();if(l.length)openViewer(l[0])};
+$("pcode").addEventListener("click",e=>{
+  const pc=$("pcode"),l=pc.querySelector(".pline");
+  const n=Math.floor((e.clientY-pc.getBoundingClientRect().top+pc.scrollTop-8)/24);
+  const total=vdoc?vdoc.content.split("\n").length:0;
+  if(n<0||n>=total){l.hidden=true;return}
+  l.style.top=(8+n*24)+"px";
+  l.hidden=false;
+});
 function paintPanel(){
   const d=vdoc;
   if(!d)return;
@@ -1030,7 +1220,8 @@ function paintPanel(){
   }else{
     pv.hidden=true;pc.hidden=false;
     pc.querySelector(".gut").textContent=d.content.split("\n").map((x,n)=>n+1).join("\n");
-    pc.querySelector("pre").textContent=d.content;
+    pc.querySelector("pre").innerHTML=hl(d.content,d.ext);
+    pc.querySelector(".pline").hidden=true;
     pc.scrollTop=0;
   }
 }
@@ -1041,9 +1232,11 @@ function openViewer(i){
   const d=docs[i];
   if(!d)return;
   vdoc=d;
+  if(!vtabs.includes(i))vtabs.push(i);
   vmode=previewable(d)?"preview":"code";
   $("panel").hidden=false;
   paintPanel();
+  paintTabs();
   markOpen(i);
 }
 function closePanel(){
@@ -1052,6 +1245,7 @@ function closePanel(){
   $("pmenu").hidden=true;
   $("pview").innerHTML="";
   vdoc=null;
+  vtabs=[];
   markOpen(null);
 }
 $("pclose").onclick=closePanel;
@@ -1275,24 +1469,93 @@ function groupOf(t){
   if(t>=start-60*day)return "Last month";
   return "Older";
 }
-function ago(t){
-  if(t===null)return "";
-  const m=Math.floor((Date.now()-t)/6e4);
-  if(m<1)return "now";
-  if(m<60)return m+"m";
-  if(m<1440)return Math.floor(m/60)+"h";
-  return new Date(t).toLocaleDateString([],{month:"short",day:"numeric"});
-}
 function dayKey(t){const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
 function modeOf(c){return c.mode==="code"?"code":c.mode==="learn"?"learn":"chat"}
-function convBtn(c,right){
-  const b=document.createElement("button");
-  b.className="conv"+(c.id===convId?" on":"");
-  b.innerHTML=SPARK+'<span class="t"></span><span class="ago"></span>';
-  b.querySelector(".t").textContent=c.title||"New chat";
-  b.querySelector(".ago").textContent=right;
-  b.onclick=()=>{closeSide();openConv(c.id)};
-  return b;
+
+/* chat rows: three dots menu */
+let menuEl=null;
+function closeCmenu(){if(menuEl){menuEl.remove();menuEl=null}}
+function convBtn(c){
+  const row=document.createElement("div");
+  row.className="conv"+(c.id===convId?" on":"");
+  const t=document.createElement("button");
+  t.type="button";
+  t.className="t";
+  t.textContent=c.title||"New chat";
+  t.onclick=()=>{closeSide();openConv(c.id)};
+  const d=document.createElement("button");
+  d.type="button";
+  d.className="cdots";
+  d.setAttribute("aria-label","Chat options");
+  d.innerHTML=DOTS;
+  d.onclick=e=>{e.stopPropagation();openCmenu(d,c)};
+  row.appendChild(t);
+  row.appendChild(d);
+  return row;
+}
+function openCmenu(btn,c){
+  closeCmenu();
+  const m=document.createElement("div");
+  m.className="cmenu";
+  const ren=document.createElement("button");
+  ren.type="button";
+  ren.className="pi";
+  ren.textContent="Rename";
+  ren.onclick=()=>{closeCmenu();renameConv(c)};
+  const del=document.createElement("button");
+  del.type="button";
+  del.className="pi danger";
+  del.textContent="Delete";
+  del.onclick=()=>{closeCmenu();deleteConv(c)};
+  m.appendChild(ren);
+  m.appendChild(del);
+  document.body.appendChild(m);
+  const r=btn.getBoundingClientRect();
+  m.style.top=Math.max(8,Math.min(r.bottom+4,innerHeight-m.offsetHeight-8))+"px";
+  m.style.left=Math.max(8,Math.min(r.right-m.offsetWidth,innerWidth-m.offsetWidth-8))+"px";
+  menuEl=m;
+}
+function askDialog(title,msg,val,okText){
+  return new Promise(res=>{
+    const ov=document.createElement("div");
+    ov.className="overlay";
+    ov.style.zIndex=80;
+    const box=document.createElement("div");
+    box.className="lmodal";
+    const h=document.createElement("h3");
+    h.textContent=title;
+    box.appendChild(h);
+    if(msg){const p=document.createElement("p");p.textContent=msg;box.appendChild(p)}
+    let f=null;
+    if(val!==null){f=document.createElement("input");f.className="sin full";f.maxLength=120;f.value=val;box.appendChild(f)}
+    const ok=document.createElement("button");
+    ok.type="button";ok.className="bp";ok.textContent=okText;
+    const no=document.createElement("button");
+    no.type="button";no.className="lx";no.textContent="Cancel";
+    box.appendChild(ok);
+    box.appendChild(no);
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+    const done=v=>{ov.remove();res(v)};
+    ok.onclick=()=>done(f?f.value.trim():true);
+    no.onclick=()=>done(null);
+    ov.onmousedown=e=>{if(e.target===ov)done(null)};
+    if(f){f.focus();f.select();f.onkeydown=e=>{if(e.key==="Enter")ok.click();if(e.key==="Escape")no.click()}}
+  });
+}
+async function renameConv(c){
+  const v=await askDialog("Rename chat",null,c.title||"","Save");
+  if(!v||v===c.title)return;
+  const r=await api("/api/conversations/"+c.id,{method:"PATCH",headers:JSONH,body:JSON.stringify({title:v})});
+  if(r.ok){c.title=v;renderList()}
+}
+async function deleteConv(c){
+  const ok=await askDialog("Delete chat?","This chat will be permanently deleted.",null,"Delete");
+  if(!ok)return;
+  const r=await api("/api/conversations/"+c.id,{method:"DELETE"});
+  if(!r.ok)return;
+  convs=convs.filter(x=>x.id!==c.id);
+  if(c.id===convId)reset();else renderList();
 }
 function renderCal(){
   const by={};
@@ -1323,7 +1586,7 @@ function renderCal(){
     e.textContent="No chats on this day.";
     lst.appendChild(e);
   }
-  items.forEach(c=>{const t=convTime(c);lst.appendChild(convBtn(c,t===null?"":clock(new Date(t))))});
+  items.forEach(c=>lst.appendChild(convBtn(c)));
 }
 $("calp").onclick=()=>{calM--;if(calM<0){calM=11;calY--}renderCal()};
 $("caln").onclick=()=>{calM++;if(calM>11){calM=0;calY++}renderCal()};
@@ -1342,7 +1605,7 @@ function renderList(){
       $("list").appendChild(l);
       last=g;
     }
-    $("list").appendChild(convBtn(c,ago(t)));
+    $("list").appendChild(convBtn(c));
     n++;
   });
   if(!n){
@@ -1363,7 +1626,7 @@ async function openConv(id){
   paintMode();
   closePanel();
   $("thread").innerHTML="";
-  if(c.messages&&c.messages.length)c.messages.forEach(x=>add(x.role,x.text,x.thinking,null,x.sources||x.citations,x.steps));else $("hello").hidden=false;
+  if(c.messages&&c.messages.length)c.messages.forEach(x=>add(x.role,x.text,x.thinking,x.ts?clock(new Date(x.ts)):null,x.sources||x.citations,x.steps));else $("hello").hidden=false;
   setEnded(c.ended);
   renderList();
 }
@@ -1428,6 +1691,7 @@ document.addEventListener("keydown",e=>{
   if(e.key!=="Escape")return;
   const fs=document.querySelector(".sim.full");
   if(fs){setFull(fs,false);return}
+  closeCmenu();
   $("settings").hidden=true;
   $("limit").hidden=true;
   $("model-panel").hidden=true;
@@ -1438,6 +1702,7 @@ document.addEventListener("keydown",e=>{
   if(!$("panel").hidden)closePanel();
 });
 document.addEventListener("click",e=>{
+  if(!e.target.closest(".cmenu"))closeCmenu();
   if(!e.target.closest(".mwrap")){$("model-panel").hidden=true;$("effort-panel").hidden=true}
   if(!e.target.closest(".lwrap"))$("lang-panel").hidden=true;
   if(!e.target.closest("#plus-menu"))$("plus-menu").hidden=true;
@@ -1695,10 +1960,7 @@ let pend=[];
 function drawPend(){$("pchips").hidden=!pend.length}
 function upd(){$("send").disabled=busy||ended||(!limited&&!inp.value.trim()&&!img&&!pend.length)}
 function addPend(t){
-  const el=pcardEl(t,d=>{
-    pend=pend.filter(p=>p.el!==d);d.remove();drawPend();upd();
-    if(vdoc&&+d.dataset.doc===docs.indexOf(vdoc))closePanel();
-  });
+  const el=pcardEl(t);
   pend.push({text:t,el});
   $("pchips").appendChild(el);
   drawPend();upd();
@@ -1897,11 +2159,12 @@ async function runQuando(text,sent,live){
   live.finish();
   return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:fin,message:text,reply:reply||"No response.",thinking:null,steps:live.log,hadImage:!!sent,conversationId:convId})});
 }
-async function send(){
+async function send(over){
   if(ended)return;
   if(limited){showLimit();return}
   if(mode==="learn"&&!topic){$("lang-panel").hidden=false;return}
-  let text=inp.value.trim();
+  const redo=typeof over==="string";
+  let text=(redo?over:inp.value).trim();
   if((!text&&!img&&!pend.length)||busy)return;
   const useQuando=cur==="quando-0.2";
   const usePuter=useQuando||(typeof cur==="string"&&cur.indexOf("puter:")===0);
@@ -1914,14 +2177,19 @@ async function send(){
       return;
     }
   }
-  if(text.split("\n").length>LONG)text="<pasted_text>\n"+text+"\n</pasted_text>";
-  pend.forEach(p=>{text+=(text?"\n\n":"")+"<pasted_text>\n"+p.text+"\n</pasted_text>"});
+  if(!redo){
+    if(text.split("\n").length>LONG)text="<pasted_text>\n"+text+"\n</pasted_text>";
+    pend.forEach(p=>{text+=(text?"\n\n":"")+"<pasted_text>\n"+p.text+"\n</pasted_text>"});
+  }
   busy=true;
   const um=add("user",text||"(image)",null,clock(new Date()));
-  const sent=img;
-  if(vdoc&&vdoc.title==="Pasted text")closePanel();
-  pend=[];$("pchips").innerHTML="";drawPend();
-  inp.value="";grow();clearImg();upd();
+  const sent=redo?null:img;
+  if(!redo){
+    if(vdoc&&vdoc.title==="Pasted text")closePanel();
+    pend=[];$("pchips").innerHTML="";drawPend();
+    inp.value="";grow();clearImg();
+  }
+  upd();
   const t=typing();
   const live=useQuando?liveSteps(t):null;
   try{
