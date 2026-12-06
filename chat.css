@@ -462,3 +462,12 @@ header{padding-top:max(10px,env(safe-area-inset-top))}
 .agrp .stp>summary{display:none}
 .agrp .stp:last-child{border-bottom:0}
 @media(prefers-reduced-motion:reduce){.agrp summary span{animation:none}}
+#side #acct{padding:3px 5px;gap:6px}
+#side #acct .av{width:18px !important;height:18px !important;font-size:9px !important;line-height:18px !important}
+#side #acct .nm{font-size:12px}
+#side #acct .up{padding:1px 7px;font-size:10.5px}
+.amenu{width:220px !important;min-width:0 !important;padding:4px !important}
+.amenu .amh{padding:8px 10px !important}
+.amenu .amh .av{width:30px !important;height:30px !important;font-size:13px !important}
+.amenu .amh .tx{font-size:12.5px}
+.amenu .ami{padding:6px 10px !important;font-size:13px !important;gap:10px !important}
