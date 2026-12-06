@@ -1,12 +1,10 @@
 (function () {
-  // Only active inside the desktop app (preload.js exposes this bridge)
   var D = window.asaplimoDesktop;
   if (!D) return;
 
   var MAXSTEPS = 10;
   var steps = 0;
   var live = false;
-  // <run title="what it does">command</run>
   var RUN_ONE = /<run(?:\s+title\s*=\s*"([^"]*)")?\s*>([\s\S]*?)<\/run>/i;
   var RUN_ALL = /<run(?:\s+title\s*=\s*"[^"]*")?\s*>[\s\S]*?<\/run>/gi;
   var RESULT = /^<command_result([^>]*)>\n?([\s\S]*?)\n?<\/command_result>\s*$/;
@@ -15,7 +13,6 @@
   var origSend = window.send;
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
-  // tell the worker this request comes from the desktop app
   window.api = function (path, opt) {
     if ((path === "/api/chat" || path === "/api/puter-prepare") && opt && typeof opt.body === "string") {
       try {
@@ -38,16 +35,12 @@
     }
   };
 
-  function short(cmd) {
-    var one = cmd.replace(/\s+/g, " ").trim();
-    return one.length > 70 ? one.slice(0, 70) + "…" : one;
-  }
   function chev() { return typeof CHEV === "string" ? CHEV : ""; }
 
-  // One step = one collapsed row: description, and when opened the Request and the Response.
   function stepEl(cmd, title) {
     var d = document.createElement("details");
     d.className = "stp pending";
+    d.open = true;
     d.dataset.cmd = cmd;
     d.dataset.title = title || "";
     var s = document.createElement("summary");
@@ -75,7 +68,6 @@
     return d;
   }
 
-  // The collapsed header above the AI's reply, same place as "Thought process".
   function groupEl(step) {
     var g = document.createElement("details");
     g.className = "act agrp";
@@ -148,32 +140,29 @@
   }
 
   window.add = function (role, text) {
-    // the AI's reply that contains a command: show the sentence, hide the command in a step
     if (role === "assistant" && typeof text === "string" && RUN_ONE.test(text)) {
       var m = text.match(RUN_ONE);
       var title = (m[1] || "").trim();
       var cmd = m[2].trim();
       var args = Array.prototype.slice.call(arguments);
-      args[1] = text.replace(RUN_ALL, "").trim() || "​";
+      args[1] = text.replace(RUN_ALL, "").trim() || "\u200b";
       var el = origAdd.apply(this, args);
       var bub = el && el.querySelector ? el.querySelector(".bub") : null;
       if (bub) bub.insertBefore(groupEl(stepEl(cmd, title)), bub.firstChild);
-      // only run for live replies, never when an old chat is reopened
       if (live && cmd) setTimeout(function () { runAndContinue(cmd); }, 0);
       return el;
     }
 
-    // the command result: never shown as a message from the user, it goes into the step
     if (role === "user" && typeof text === "string" && text.indexOf("<command_result") === 0) {
       var mm = text.match(RESULT);
       if (mm) {
         var status = (mm[1].match(/status="([^"]*)"/) || [])[1] || "ok";
         var code = (mm[1].match(/exit="([^"]*)"/) || [])[1];
-        var pend = document.querySelectorAll('#thread details.stp:not([data-done])');
+        var pend = document.querySelectorAll("#thread details.stp:not([data-done])");
         var target = pend.length ? pend[pend.length - 1] : null;
         if (target) fillResult(target, status, code === undefined ? "" : code, mm[2]);
       }
-      return document.createElement("div"); // detached placeholder so callers keep working
+      return document.createElement("div");
     }
 
     return origAdd.apply(this, arguments);

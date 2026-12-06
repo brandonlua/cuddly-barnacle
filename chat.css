@@ -458,3 +458,7 @@ header{padding-top:max(10px,env(safe-area-inset-top))}
 .stpb{padding:0 14px 14px}
 .stpl{color:var(--faint);font-size:12px;margin:10px 0 5px}
 .stpc{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(--line);border-radius:10px;font:12.5px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);max-height:240px;overflow:auto}
+.agrp summary span{background:linear-gradient(90deg,var(--faint),var(--text),var(--faint));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gshift 1.4s linear infinite}
+.agrp .stp>summary{display:none}
+.agrp .stp:last-child{border-bottom:0}
+@media(prefers-reduced-motion:reduce){.agrp summary span{animation:none}}
