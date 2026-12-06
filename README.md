@@ -4,7 +4,7 @@ AI chat at **https://gbubemi.uk**, plus a desktop app for Windows and Linux.
 
 ## Get the app
 
-Download page: **https://gbubemi.uk/download.html**
+Download page: **https://gbubemi.uk/download**
 (or grab files directly from [Releases](https://github.com/brandonlua/cuddly-barnacle/releases/latest)).
 
 | System | File | Install |

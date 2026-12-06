@@ -148,13 +148,13 @@
     "@media(max-width:900px){.pggrid{grid-template-columns:repeat(2,1fr)}}" +
     "@media(max-width:760px){.pgburger{display:inline-grid}}" +
     "@media(max-width:600px){.pggrid{grid-template-columns:1fr}.pgw{padding:18px 16px 60px}.pgsel{margin-left:0}}" +
-    ".sfoot{margin-top:auto;padding:10px 0 0;border-top:1px solid var(--line)}" +
-    "#acct{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:12px;text-align:left}" +
+    ".sfoot{margin-top:auto;padding:6px 0 0;border-top:1px solid var(--line)}" +
+    "#acct{display:flex;align-items:center;gap:8px;width:100%;padding:5px 6px;border-radius:10px;text-align:left}" +
     "#acct:hover{background:var(--hover)}" +
-    "#acct .av{width:28px;height:28px;font-size:12px}" +
-    "#acct .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500}" +
-    "#acct .up{padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:500}" +
-    ".amenu{position:fixed;z-index:95;width:290px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.35)}" +
+    "#acct .av{width:22px;height:22px;font-size:11px;line-height:22px}" +
+    "#acct .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500}" +
+    "#acct .up{padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:500}" +
+    ".amenu{position:fixed;z-index:95;width:260px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.35)}" +
     ".amh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px}" +
     ".amh:hover,.ami:hover{background:var(--hover)}" +
     ".amh .tx{min-width:0;flex:1}" +
@@ -389,9 +389,24 @@
     '<button type="button" id="acct" aria-haspopup="menu"><span class="av" id="acct-av"></span><span class="nm" id="acct-nm">Account</span><span class="up" id="acct-up">Upgrade</span></button>';
   $("side").appendChild(foot);
 
+  // Random-looking (but stable per person) colour when there is no profile picture.
+  var AVC = ["#e8590c", "#d6336c", "#ae3ec9", "#7048e8", "#4263eb", "#1c7ed6", "#0c8599", "#0ca678", "#37b24d", "#74b816", "#f08c00", "#e03131"];
+  function colorAv(el) {
+    if (!el || !me) return;
+    var key = String(me.email || me.shown || me.displayName || "?");
+    var h = 0;
+    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    var hasPic = el.querySelector("img") || /url\(/.test(el.style.backgroundImage || "");
+    if (hasPic) return;
+    el.style.background = AVC[h % AVC.length];
+    el.style.color = "#fff";
+    if (!el.textContent.trim()) el.textContent = (String(me.shown || me.displayName || key).trim().charAt(0) || "?").toUpperCase();
+  }
+
   function paintFoot() {
     if (typeof me === "undefined" || !me) return;
     if (typeof paintAv === "function") paintAv($("acct-av"));
+    colorAv($("acct-av"));
     $("acct-nm").textContent = me.shown || me.displayName || "Account";
     $("acct-up").hidden = !!(typeof premium !== "undefined" && premium);
   }
@@ -443,6 +458,7 @@
     head.appendChild(av);
     head.appendChild(tx);
     if (typeof paintAv === "function" && me) paintAv(av);
+    colorAv(av);
     head.onclick = function () { closeMenu(); openSettings("account"); };
     m.appendChild(head);
     m.appendChild(sep());
@@ -456,7 +472,7 @@
     m.appendChild(item("plug", "Plugins", openPlugins));
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
     m.appendChild(item("moon", "Appearance", function () { theme(dark ? "light" : "dark"); }, dark ? "Dark" : "Light"));
-    if (!DESKTOP) m.appendChild(item("download", "Install apps", function () { window.open("download.html", "_blank", "noopener"); }));
+    if (!DESKTOP) m.appendChild(item("download", "Install apps", function () { window.open("download", "_blank", "noopener"); }));
     m.appendChild(sep());
     m.appendChild(item("logout", "Sign out", function () { logout(); }));
 

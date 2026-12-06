@@ -4,7 +4,7 @@
 (function () {
   if (window.asaplimoDesktop) return;
   var a = document.createElement("a");
-  a.href = "download.html";
+  a.href = "download";
   a.id = "getapp";
   a.innerHTML =
     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Get the asaplimo app';
