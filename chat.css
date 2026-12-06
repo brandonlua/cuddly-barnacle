@@ -534,3 +534,10 @@ html[data-theme="light"] #main.empty #inwrap{background:rgba(0,0,0,.05)}
 #main.empty #chips button:nth-child(3){animation-delay:.30s}
 #main.empty #chips button:nth-child(4){animation-delay:.36s}
 @media(prefers-reduced-motion:reduce){#main.empty #hi,#main.empty #inwrap,#main.empty #chips button{animation:none}}
+#chip{display:block;position:relative;flex:0 0 84px;grid-column:1/-1;justify-self:start;order:-1;width:84px;height:84px;margin:2px calc(100% - 84px) 8px 0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--hover)}
+#chip[hidden]{display:none}
+#chip #chipn{display:none}
+#chipimg{width:100%;height:100%;object-fit:cover;display:block}
+#chip #chipx{position:absolute;top:4px;right:4px;width:20px;height:20px;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1;display:grid;place-items:center}
+#main.empty #form,#main.empty #form:hover,#main.empty #form:focus-within,#main.empty .formwrap,#main.empty .formwrap:hover,#main.empty .formwrap:focus-within,#main.empty #in,#main.empty #in:hover,#main.empty #in:focus{border:0!important;box-shadow:none!important;outline:0!important}
+#main.empty #form{background:var(--panel)!important}

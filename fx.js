@@ -70,3 +70,34 @@ sync();
 new MutationObserver(sync).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 addEventListener("resize",function(){if(main.classList.contains("empty"))prevTop=wrap.getBoundingClientRect().top});
 })();
+(function(){
+var chip=document.getElementById("chip"),form=document.getElementById("form"),inp=document.getElementById("in"),fi=document.getElementById("file");
+if(!chip||!form||!fi)return;
+form.prepend(chip);
+var img=document.createElement("img");
+img.id="chipimg";
+img.alt="";
+chip.prepend(img);
+var strip=function(){
+if(inp&&/\s*\[image attached\]/.test(inp.value)){
+inp.value=inp.value.replace(/\s*\[image attached\]/g,"").trim();
+inp.dispatchEvent(new Event("input",{bubbles:true}));
+}
+};
+var show=function(f){
+if(!f||!/^image\//.test(f.type))return;
+if(img.dataset.u)URL.revokeObjectURL(img.dataset.u);
+var u=URL.createObjectURL(f);
+img.dataset.u=u;
+img.src=u;
+setTimeout(strip,0);
+setTimeout(strip,200);
+};
+fi.addEventListener("change",function(){show(fi.files&&fi.files[0])},true);
+document.addEventListener("paste",function(e){show(e.clipboardData&&e.clipboardData.files&&e.clipboardData.files[0])},true);
+document.addEventListener("drop",function(e){show(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])},true);
+new MutationObserver(function(){
+if(chip.hidden)img.removeAttribute("src");
+else strip();
+}).observe(chip,{attributes:true,attributeFilter:["hidden"]});
+})();
