@@ -2,4 +2,14 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("asaplimoDesktop", {
   run: (command) => ipcRenderer.invoke("agent:run", String(command)),
+  platform: process.platform,
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  if (location.hostname !== "gbubemi.uk") return;
+  document.documentElement.classList.add("is-desktop");
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "https://gbubemi.uk/desktop.css";
+  document.head.appendChild(link);
 });

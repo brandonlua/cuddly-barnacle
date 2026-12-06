@@ -13,7 +13,8 @@
   "scripts": {
     "start": "electron .",
     "build:win": "electron-builder --win nsis --publish never",
-    "build:linux": "electron-builder --linux AppImage deb rpm pacman --publish never"
+    "build:linux": "electron-builder --linux AppImage deb rpm pacman --publish never",
+    "build:mac": "electron-builder --mac dmg --x64 --arm64 --publish never"
   },
   "devDependencies": {
     "electron": "^33.0.0",
@@ -57,6 +58,15 @@
       "fpm": [
         "--rpm-rpmbuild-define=_build_id_links none"
       ]
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "asaplimo-mac-${arch}.${ext}"
     }
   }
 }

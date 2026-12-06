@@ -92,7 +92,11 @@ function create(hidden) {
       preload: path.join(__dirname, "preload.js"),
     },
   });
-  Menu.setApplicationMenu(null);
+  if (process.platform === "darwin") {
+    Menu.setApplicationMenu(Menu.buildFromTemplate([{ role: "appMenu" }, { role: "editMenu" }, { role: "windowMenu" }]));
+  } else {
+    Menu.setApplicationMenu(null);
+  }
   win.loadURL(pendingToken ? HOME + "?token=" + pendingToken : HOME);
   pendingToken = null;
 
@@ -396,6 +400,7 @@ app.on("before-quit", () => {
 });
 // keep running in the tray when the window is closed
 app.on("window-all-closed", () => {});
+app.on("activate", showWin);
 
 app.whenReady().then(() => {
   const first = process.argv.find((a) => a.startsWith(SCHEME + "://"));

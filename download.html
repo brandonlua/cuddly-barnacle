@@ -86,6 +86,7 @@
 
   <div class="tabs" role="tablist" id="tabs">
     <button type="button" role="tab" data-t="windows" class="on">Windows</button>
+    <button type="button" role="tab" data-t="mac">macOS</button>
     <button type="button" role="tab" data-t="linux">Linux</button>
   </div>
 
@@ -157,7 +158,29 @@ sudo zypper install ./asaplimo-linux-x64.rpm</pre><button type="button">Copy</bu
     </details>
   </section>
 
-  <p class="note"><b>macOS?</b> No Mac app yet. Use asaplimo in your browser at <a href="./">gbubemi.uk</a>.</p>
+  <section class="pane" id="pane-mac" hidden>
+    <div class="grid">
+      <div class="card">
+        <h3>Apple Silicon</h3>
+        <div class="tag">M1 / M2 / M3 / M4 · .dmg</div>
+        <a class="dl" data-file="asaplimo-mac-arm64.dmg" href="#">Download for Apple Silicon</a>
+      </div>
+      <div class="card">
+        <h3>Intel Mac</h3>
+        <div class="tag">x86_64 · .dmg</div>
+        <a class="dl" data-file="asaplimo-mac-x64.dmg" href="#">Download for Intel</a>
+      </div>
+      <div class="card wide">
+        <h3>Install</h3>
+        <ol>
+          <li>Open the <code>.dmg</code> and drag <b>asaplimo</b> into Applications.</li>
+          <li>The app is not signed by Apple yet, so the first time, right-click it, choose <b>Open</b>, then <b>Open</b> again.</li>
+          <li>If macOS says the app is damaged, run this once:</li>
+        </ol>
+        <div class="cmd"><pre>xattr -cr /Applications/asaplimo.app</pre><button type="button">Copy</button></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer>
@@ -179,6 +202,7 @@ sudo zypper install ./asaplimo-linux-x64.rpm</pre><button type="button">Copy</bu
     $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
     $("#pane-windows").hidden = t !== "windows";
     $("#pane-linux").hidden = t !== "linux";
+    $("#pane-mac").hidden = t !== "mac";
   }
   $("#tabs").addEventListener("click", function (e) {
     var b = e.target.closest("button");
@@ -187,13 +211,18 @@ sudo zypper install ./asaplimo-linux-x64.rpm</pre><button type="button">Copy</bu
 
   // Pick a sensible main button for this visitor
   var ua = navigator.userAgent || "";
-  var os = /Windows/i.test(ua) ? "windows" : /Android/i.test(ua) ? "other" : /Linux|X11/i.test(ua) ? "linux" : "other";
+  var os = /Windows/i.test(ua) ? "windows" : /Android|iPhone|iPad/i.test(ua) ? "other" : /Macintosh|Mac OS X/i.test(ua) ? "mac" : /Linux|X11/i.test(ua) ? "linux" : "other";
   var cta = $("#main-cta"), txt = $("#main-cta-text"), sub = $("#main-cta-sub");
   if (os === "windows") {
     cta.href = BASE + "asaplimo-windows-setup.exe";
     txt.textContent = "Download for Windows";
     sub.textContent = "Installer (.exe) · 64-bit";
     show("windows");
+  } else if (os === "mac") {
+    cta.href = BASE + "asaplimo-mac-arm64.dmg";
+    txt.textContent = "Download for Mac";
+    sub.textContent = "Apple Silicon .dmg. On an Intel Mac? Pick it below.";
+    show("mac");
   } else if (os === "linux") {
     cta.href = BASE + "asaplimo-linux-x64.AppImage";
     txt.textContent = "Download for Linux";
