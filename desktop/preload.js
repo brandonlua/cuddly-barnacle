@@ -10,6 +10,6 @@ window.addEventListener("DOMContentLoaded", () => {
   document.documentElement.classList.add("is-desktop");
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = "https://gbubemi.uk/desktop.css";
+  link.href = "https://gbubemi.uk/desktop.css?v=" + Date.now();
   document.head.appendChild(link);
 });
