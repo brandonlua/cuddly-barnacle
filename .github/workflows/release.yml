@@ -1,0 +1,69 @@
+name: Build desktop apps
+
+# Run it by pushing a tag (git tag v1.1.0 && git push --tags)
+# or by hand: GitHub -> Actions -> "Build desktop apps" -> Run workflow.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: desktop/dist/asaplimo-windows-setup.exe
+
+  linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # rpm + bsdtar are needed by fpm to make the .rpm and .pacman files
+      - run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools
+        working-directory: .
+      - run: npm install
+      - run: npm run build:linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            desktop/dist/asaplimo-linux-x64.AppImage
+            desktop/dist/asaplimo-linux-x64.deb
+            desktop/dist/asaplimo-linux-x64.rpm
+            desktop/dist/asaplimo-linux-x64.pacman
+
+  release:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          # Tag push -> release for that tag. Manual run -> rolling "latest-build" release.
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'latest-build' }}
+          name: ${{ github.ref_type == 'tag' && github.ref_name || 'Latest build' }}
+          files: files/*

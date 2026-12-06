@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the asaplimo app</title>
+<meta name="description" content="Download the asaplimo desktop app for Windows and Linux (AppImage, Debian, Ubuntu, Fedora, Arch).">
+<link rel="icon" href="icons/logo.png">
+<style>
+  :root{
+    --bg:#161616;--panel:#1d1d1d;--hover:#262626;--line:#2e2e2e;
+    --text:#ececec;--dim:#a8a8a8;--faint:#7a7a7a;--accent:#7cc4ff;--onaccent:#0b1620;
+    --code:#0f0f0f;
+  }
+  @media (prefers-color-scheme:light){
+    :root{--bg:#fafafa;--panel:#fff;--hover:#f1f1f1;--line:#e3e3e3;--text:#1a1a1a;--dim:#5c5c5c;--faint:#8a8a8a;--accent:#0b72c9;--onaccent:#fff;--code:#f4f4f4}
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+  .brand img{width:28px;height:28px;border-radius:7px}
+  .back{color:var(--dim);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px}
+  .back:hover{background:var(--hover);color:var(--text)}
+
+  .hero{text-align:center;padding:48px 0 36px}
+  .hero h1{font-size:clamp(30px,6vw,46px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;font-weight:650}
+  .hero p{color:var(--dim);max-width:520px;margin:0 auto 26px}
+  .cta{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;background:var(--accent);color:var(--onaccent);font-weight:600;text-decoration:none;font-size:16px}
+  .cta:hover{filter:brightness(1.08)}
+  .cta svg{flex-shrink:0}
+  .sub{display:block;margin-top:10px;color:var(--faint);font-size:13px}
+
+  .tabs{display:flex;justify-content:center;gap:4px;margin:8px auto 22px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .tabs button{padding:7px 22px;border-radius:999px;color:var(--dim);font-weight:500;font-size:14.5px}
+  .tabs button:hover{color:var(--text)}
+  .tabs button.on{background:var(--hover);color:var(--text)}
+
+  .pane[hidden]{display:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .card.wide{grid-column:1/-1}
+  .card h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .card .tag{color:var(--faint);font-size:13px;margin-top:-6px}
+  .dl{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:14px;background:var(--bg)}
+  .dl:hover{background:var(--hover)}
+  .card ol{margin:0;padding-left:20px;color:var(--dim);font-size:14.5px}
+  .card ol li{margin:4px 0}
+  .card p{margin:0;color:var(--dim);font-size:14.5px}
+  .cmd{display:flex;align-items:flex-start;gap:6px;background:var(--code);border:1px solid var(--line);border-radius:10px;margin:2px 0;padding:6px 6px 6px 0}
+  .cmd pre{flex:1;min-width:0;margin:0;padding:5px 0 5px 13px;overflow-x:auto;font:13px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--text);white-space:pre}
+  .cmd button{flex-shrink:0;padding:3px 10px;border-radius:7px;font-size:12px;color:var(--dim);background:var(--panel);border:1px solid var(--line)}
+  .cmd button:hover{color:var(--text)}
+  .note{margin:22px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;color:var(--dim);font-size:14px}
+  .note b{color:var(--text);font-weight:600}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  summary{cursor:pointer;padding:13px 18px;font-weight:500;font-size:15px}
+  details .in{padding:0 18px 16px;color:var(--dim);font-size:14.5px}
+  details .in p{margin:8px 0}
+  footer{padding:40px 0 50px;text-align:center;color:var(--faint);font-size:13px}
+  footer a{color:var(--dim)}
+  code{font:13px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="icons/logo.png" alt="" onerror="this.style.display='none'">asaplimo</a>
+    <a class="back" href="./">Back to site</a>
+  </header>
+
+  <section class="hero">
+    <h1>Get the asaplimo app</h1>
+    <p>The same asaplimo, in its own window, with a tray icon and optional Desktop Control so the AI can run commands on your computer (you approve each one).</p>
+    <a class="cta" id="main-cta" href="#windows">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      <span id="main-cta-text">Download</span>
+    </a>
+    <span class="sub" id="main-cta-sub">Free · Windows and Linux</span>
+  </section>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" data-t="windows" class="on">Windows</button>
+    <button type="button" role="tab" data-t="linux">Linux</button>
+  </div>
+
+  <!-- WINDOWS -->
+  <section class="pane" id="pane-windows">
+    <div class="grid">
+      <div class="card wide">
+        <h3>Windows 10 / 11</h3>
+        <div class="tag">Installer (.exe) · 64-bit</div>
+        <a class="dl" data-file="asaplimo-windows-setup.exe" href="#">Download for Windows</a>
+        <ol>
+          <li>Run <code>asaplimo-windows-setup.exe</code>.</li>
+          <li>If Windows shows a blue "Windows protected your PC" screen, click <b>More info</b>, then <b>Run anyway</b>. The app is not code-signed yet, so Windows warns about every new app like this.</li>
+          <li>Pick an install folder, finish the wizard, then open <b>asaplimo</b> from the Start menu.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINUX -->
+  <section class="pane" id="pane-linux" hidden>
+    <div class="grid">
+      <div class="card">
+        <h3>AppImage</h3>
+        <div class="tag">Any distro · nothing to install</div>
+        <a class="dl" data-file="asaplimo-linux-x64.AppImage" href="#">Download AppImage</a>
+        <div class="cmd"><pre>chmod +x asaplimo-linux-x64.AppImage
+./asaplimo-linux-x64.AppImage</pre><button type="button">Copy</button></div>
+        <p>Or right-click the file, open Properties, and tick "Allow executing as program".</p>
+      </div>
+
+      <div class="card">
+        <h3>Ubuntu · Debian · Mint</h3>
+        <div class="tag">.deb package</div>
+        <a class="dl" data-file="asaplimo-linux-x64.deb" href="#">Download .deb</a>
+        <div class="cmd"><pre>sudo apt install ./asaplimo-linux-x64.deb</pre><button type="button">Copy</button></div>
+        <p>Run it in the folder you downloaded to. <code>apt</code> pulls in anything missing.</p>
+      </div>
+
+      <div class="card">
+        <h3>Fedora · RHEL · openSUSE</h3>
+        <div class="tag">.rpm package</div>
+        <a class="dl" data-file="asaplimo-linux-x64.rpm" href="#">Download .rpm</a>
+        <div class="cmd"><pre># Fedora / RHEL
+sudo dnf install ./asaplimo-linux-x64.rpm
+
+# openSUSE
+sudo zypper install ./asaplimo-linux-x64.rpm</pre><button type="button">Copy</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Arch · CachyOS · Manjaro</h3>
+        <div class="tag">.pacman package</div>
+        <a class="dl" data-file="asaplimo-linux-x64.pacman" href="#">Download .pacman</a>
+        <div class="cmd"><pre>sudo pacman -U asaplimo-linux-x64.pacman</pre><button type="button">Copy</button></div>
+        <p>Upgrading from an older build? Same command; pacman replaces it.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Linux troubleshooting</summary>
+      <div class="in">
+        <p><b>AppImage won't start (FUSE error).</b> Install FUSE 2: <code>sudo apt install libfuse2</code> (Ubuntu 22.04+: <code>libfuse2t64</code> on 24.04), <code>sudo pacman -S fuse2</code> on Arch. Or run it without FUSE: <code>./asaplimo-linux-x64.AppImage --appimage-extract-and-run</code>.</p>
+        <p><b>"The SUID sandbox helper binary was found, but is not configured correctly".</b> Common on Ubuntu 24.04. Start the app with <code>--no-sandbox</code>, e.g. <code>./asaplimo-linux-x64.AppImage --no-sandbox</code>.</p>
+        <p><b>Logging in with Google opens the browser but the app doesn't come back.</b> Register the <code>asaplimo://</code> link handler once:</p>
+        <div class="cmd"><pre>gio mime x-scheme-handler/asaplimo asaplimo-desktop.desktop</pre><button type="button">Copy</button></div>
+        <p>(<code>xdg-mime default asaplimo-desktop.desktop x-scheme-handler/asaplimo</code> does the same on most desktops.)</p>
+      </div>
+    </details>
+  </section>
+
+  <p class="note"><b>macOS?</b> No Mac app yet. Use asaplimo in your browser at <a href="./">gbubemi.uk</a>.</p>
+</div>
+
+<footer>
+  <div class="wrap">All builds are on the <a id="rel-link" href="#" rel="noopener">GitHub Releases page</a>.</div>
+</footer>
+
+<script>
+(function () {
+  // The one place to change if the repo moves.
+  var REPO = "brandonlua/cuddly-barnacle";
+  var BASE = "https://github.com/" + REPO + "/releases/latest/download/";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  $$("[data-file]").forEach(function (a) { a.href = BASE + a.dataset.file; });
+  $("#rel-link").href = "https://github.com/" + REPO + "/releases";
+
+  function show(t) {
+    $$("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
+    $("#pane-windows").hidden = t !== "windows";
+    $("#pane-linux").hidden = t !== "linux";
+  }
+  $("#tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (b) show(b.dataset.t);
+  });
+
+  // Pick a sensible main button for this visitor
+  var ua = navigator.userAgent || "";
+  var os = /Windows/i.test(ua) ? "windows" : /Android/i.test(ua) ? "other" : /Linux|X11/i.test(ua) ? "linux" : "other";
+  var cta = $("#main-cta"), txt = $("#main-cta-text"), sub = $("#main-cta-sub");
+  if (os === "windows") {
+    cta.href = BASE + "asaplimo-windows-setup.exe";
+    txt.textContent = "Download for Windows";
+    sub.textContent = "Installer (.exe) · 64-bit";
+    show("windows");
+  } else if (os === "linux") {
+    cta.href = BASE + "asaplimo-linux-x64.AppImage";
+    txt.textContent = "Download for Linux";
+    sub.textContent = "AppImage · works on any distro. Prefer .deb, .rpm or Arch? Pick below.";
+    show("linux");
+  } else {
+    cta.href = "#windows";
+    txt.textContent = "Choose your system";
+    sub.textContent = "Available for Windows and Linux";
+    cta.onclick = function (e) { e.preventDefault(); $("#tabs").scrollIntoView({ behavior: "smooth" }); };
+  }
+
+  // copy buttons
+  $$(".cmd button").forEach(function (b) {
+    b.onclick = function () {
+      var t = $("pre", b.parentNode).textContent.replace(/^#.*\n?/gm, "").replace(/\n{2,}/g, "\n").trim();
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
+      else done();
+    };
+  });
+})();
+</script>
+</body>
+</html>

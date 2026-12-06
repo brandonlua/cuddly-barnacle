@@ -12,8 +12,8 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win nsis",
-    "build:linux": "electron-builder --linux AppImage pacman"
+    "build:win": "electron-builder --win nsis --publish never",
+    "build:linux": "electron-builder --linux AppImage deb rpm pacman --publish never"
   },
   "devDependencies": {
     "electron": "^33.0.0",
@@ -25,12 +25,17 @@
     "productName": "asaplimo",
     "files": ["main.js", "preload.js", "build/icon.png"],
     "directories": { "buildResources": "build" },
-    "win": { "icon": "build/icon.png" },
+    "win": {
+      "icon": "build/icon.png",
+      "artifactName": "asaplimo-windows-setup.${ext}"
+    },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
     "linux": {
       "icon": "build/icon.png",
       "category": "Utility",
-      "maintainer": "Mitchell Akambe <akambemitchell@gmail.com>"
+      "maintainer": "Mitchell Akambe <akambemitchell@gmail.com>",
+      "synopsis": "asaplimo desktop app",
+      "artifactName": "asaplimo-linux-x64.${ext}"
     }
   }
 }
