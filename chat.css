@@ -471,3 +471,26 @@ header{padding-top:max(10px,env(safe-area-inset-top))}
 .amenu .amh .av{width:30px !important;height:30px !important;font-size:13px !important}
 .amenu .amh .tx{font-size:12.5px}
 .amenu .ami{padding:6px 10px !important;font-size:13px !important;gap:10px !important}
+.th summary,.act summary{font-size:14px;color:var(--dim);padding:5px 0}
+.th[open] summary,.act[open] summary{color:var(--text)}
+.th .tb,.actb{margin:6px 0 0;padding:14px 0 0;border:0;border-radius:0;background:none;max-height:340px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 32px);mask-image:linear-gradient(to bottom,transparent 0,#000 32px)}
+.th .tb .actr,.actb>.actr{margin:0;padding:7px 8px;border:0;border-radius:8px;font-size:13.5px}
+.th .tb .actr:hover,.actb>.actr:hover{background:var(--hover)}
+.stp{border:0}
+.stp>summary{padding:7px 8px;gap:10px;border-radius:8px;font-size:13.5px}
+.stp>summary:hover{background:var(--hover);color:var(--text)}
+.stp .at{color:var(--dim)}
+.stp .ai{color:var(--faint)}
+.stp .chev{margin-left:auto}
+.stpb{padding:0 8px 10px 30px}
+.newb{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:13.5px;gap:10px;margin-top:2px}
+.newb:hover{background:var(--hover)}
+#list{margin-top:12px}
+.lbl{padding:14px 10px 6px;font-size:12.5px;font-weight:600;color:var(--faint)}
+.conv{padding:0 4px 0 12px;border-radius:8px;font-size:13.5px;color:var(--dim)}
+.conv .ci{display:none}
+.conv .t{padding:7px 0}
+.conv:hover{background:var(--hover);color:var(--text)}
+.conv.on{background:var(--hover);color:var(--text)}
+.vall{padding:8px 12px;font-size:13px}
+.shd b{font-size:13.5px}
