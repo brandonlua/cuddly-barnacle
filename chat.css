@@ -439,3 +439,22 @@ header{padding-top:max(10px,env(safe-area-inset-top))}
 .vall:hover{color:var(--text);background:var(--hover)}
 .ptag{margin-left:2px;padding:0 7px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;font-weight:500;line-height:1.6;opacity:.65}
 @media(max-width:420px){.ptag{display:none}}
+/* thought process + steps: one bordered card with a row per step */
+.th .tb,.actb{margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);max-height:340px;overflow:auto}
+.th .tb .actr,.actb>.actr{margin:0;padding:10px 14px;border-bottom:1px solid var(--line)}
+.th .tb .actr:last-child,.actb>.actr:last-child{border-bottom:0}
+.th .tb .actr .at{white-space:pre-wrap}
+.stp{border-bottom:1px solid var(--line)}
+.stp:last-child{border-bottom:0}
+.stp>summary{display:flex;align-items:center;gap:12px;padding:10px 14px;list-style:none;cursor:pointer;color:var(--dim);font-size:13.5px;line-height:1.5}
+.stp>summary::-webkit-details-marker{display:none}
+.stp>summary:hover{background:var(--hover)}
+.stp .ai{display:grid;place-items:center;color:var(--faint);flex-shrink:0}
+.stp .at{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stp .chev{width:13px;height:13px;color:var(--faint);transform:rotate(-90deg);transition:transform .15s}
+.stp[open] .chev{transform:none}
+.stp.pending .at{animation:pulse 1.2s infinite}
+.stp.bad>summary,.stp.bad .ai{color:#e5604f}
+.stpb{padding:0 14px 14px}
+.stpl{color:var(--faint);font-size:12px;margin:10px 0 5px}
+.stpc{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(--line);border-radius:10px;font:12.5px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);max-height:240px;overflow:auto}

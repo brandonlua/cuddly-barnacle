@@ -1202,15 +1202,21 @@ function pollTokens(){
 const EFFORTS=[["low","Low"],["medium","Medium"],["high","High"],["extra","Extra"],["max","Max"]];
 let effort="medium";
 try{const e=localStorage.getItem("asaplimo_effort");if(EFFORTS.some(x=>x[0]===e))effort=e}catch(e){}
-const effortLabel=()=>(EFFORTS.find(x=>x[0]===effort)||EFFORTS[1])[1];
+const STDEFF=["low","medium","high"];
+const isQ=()=>cur==="quando-0.2";
+// Normal models only have Low / Medium / High; Extra and Max count as High there.
+const effOf=()=>STDEFF.indexOf(effort)>=0?effort:"high";
+const effortLabel=()=>{const id=isQ()?effort:effOf();return (EFFORTS.find(x=>x[0]===id)||EFFORTS[1])[1]};
 function paintEffort(){
   const p=$("effort-panel");
   p.innerHTML="";
   const d=document.createElement("div");
   d.className="efd";
-  d.textContent="Higher effort means more models work together on your answer, but it takes longer.";
+  d.textContent=isQ()?"Higher effort means more models work together on your answer, but it takes longer.":"Higher effort means the model thinks longer and more carefully, but it takes longer.";
   p.appendChild(d);
-  EFFORTS.forEach(([id,label])=>{
+  const shown=isQ()?EFFORTS:EFFORTS.filter(x=>STDEFF.indexOf(x[0])>=0);
+  const curId=isQ()?effort:effOf();
+  shown.forEach(([id,label])=>{
     const b=document.createElement("button");
     b.type="button";
     b.className="mrow efr";
@@ -1218,8 +1224,8 @@ function paintEffort(){
     n.textContent=label;
     b.appendChild(n);
     if(id==="medium"){const t=document.createElement("span");t.className="mtag";t.textContent="Recommended";b.appendChild(t)}
-    if(id==="max"){const t=document.createElement("span");t.className="mtag warn";t.textContent="Slowest";b.appendChild(t)}
-    if(id===effort){const k=document.createElement("span");k.className="efk";k.textContent="\u2713";b.appendChild(k)}
+    if(id==="max"||(id==="high"&&!isQ())){const t=document.createElement("span");t.className="mtag warn";t.textContent="Slowest";b.appendChild(t)}
+    if(id===curId){const k=document.createElement("span");k.className="efk";k.textContent="\u2713";b.appendChild(k)}
     b.onclick=()=>{
       effort=id;
       try{localStorage.setItem("asaplimo_effort",id)}catch(e){}
@@ -1268,7 +1274,7 @@ async function loadModels(){
     };
     panel.appendChild(b);
   });
-  if(cur==="quando-0.2"){
+  {
     const er=document.createElement("button");
     er.type="button";
     er.className="mrow effrow";
@@ -1284,7 +1290,10 @@ async function loadModels(){
       const ep=$("effort-panel");
       paintEffort();
       ep.hidden=!ep.hidden;
-      ep.style.left=matchMedia("(max-width:760px)").matches?"":(panel.offsetWidth+8)+"px";
+      const mob=matchMedia("(max-width:760px)").matches;
+      const wr=panel.parentNode.getBoundingClientRect();
+      const fits=wr.left+panel.offsetWidth+8+210<innerWidth-12;
+      ep.style.left=mob?"":(fits?panel.offsetWidth+8:-218)+"px";
       if(!ep.hidden&&matchMedia("(max-width:760px)").matches)panel.hidden=true;
     };
     panel.appendChild(er);
@@ -1414,17 +1423,27 @@ function puterText(res){
   return res&&res.text?res.text:"";
 }
 function puterThink(res){const r=res&&res.message&&res.message.reasoning;return typeof r==="string"&&r.trim()?r:null}
+async function puterChatEff(pm,lead){
+  const o={model:pm};
+  if(/^gpt-/.test(pm))o.reasoning_effort=effOf();
+  try{return await puter.ai.chat.apply(puter.ai,lead.concat([o]))}
+  catch(e){
+    if(!o.reasoning_effort)throw e;
+    delete o.reasoning_effort;
+    return await puter.ai.chat.apply(puter.ai,lead.concat([o]));
+  }
+}
 async function runPuter(text,sent){
-  const prep=await api("/api/puter-prepare",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,conversationId:convId,language:mode==="code"?lang:""})});
+  const prep=await api("/api/puter-prepare",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,conversationId:convId,language:mode==="code"?lang:"",effort:effOf()})});
   if(!prep.ok)return prep;
   const p=await prep.json();
   const pm=cur.slice(6);
   let res;
   if(sent){
-    res=await puter.ai.chat(p.system+"\n\n"+text,"data:"+sent.mimeType+";base64,"+sent.data,{model:pm});
+    res=await puterChatEff(pm,[p.system+"\n\n"+text,"data:"+sent.mimeType+";base64,"+sent.data]);
   }else{
     const msgs=[{role:"system",content:p.system}].concat(p.messages,[{role:"user",content:text}]);
-    res=await puter.ai.chat(msgs,{model:pm});
+    res=await puterChatEff(pm,[msgs]);
   }
   const reply=puterText(res);
   return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,message:text,reply:reply||"No response.",thinking:puterThink(res),hadImage:!!sent,conversationId:convId})});
@@ -1553,7 +1572,7 @@ async function send(over){
     }else if(usePuter){
       r=await runPuter(text||"Describe this image.",sent);
     }else{
-      const body={message:text||"Describe this image.",conversationId:convId,language:mode==="code"?lang:"",think:think};
+      const body={message:text||"Describe this image.",conversationId:convId,language:mode==="code"?lang:"",think:think,effort:effOf()};
       if(sent)body.image=sent;
       r=await api("/api/chat",{method:"POST",headers:JSONH,body:JSON.stringify(body)});
     }
