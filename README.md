@@ -44,8 +44,9 @@ Installed items are stored in your browser (`localStorage`) and the enabled skil
 `.github/workflows/release.yml` builds the Windows installer, AppImage, `.deb`, `.rpm` and `.pacman` on GitHub's servers and attaches them to a Release.
 
 ```sh
-# set the version in desktop/package.json first, then:
-git tag v1.1.0
+# 1. bump "version" in desktop/package.json AND version.json, push
+# 2. then:
+git tag v1.2.0
 git push --tags
 ```
 
@@ -74,6 +75,7 @@ plugins.js                Plugins page + bottom-left account menu
 getapp.js                 "Get the asaplimo app" button on the login page
 download.html             download and install page
 worker.js                 Cloudflare Worker (API)
+version.json              newest app version (backup for the update popup)
 desktop/                  Electron app (main.js, preload.js, package.json)
 .github/workflows/        release build
 ```
@@ -95,3 +97,9 @@ desktop/                  Electron app (main.js, preload.js, package.json)
 ```
 
 Deploy `worker.js` too (`npx wrangler deploy`), it now accepts the enabled skills.
+
+## Update popup
+
+The desktop app checks for a newer version 8 seconds after it starts and every 6 hours (and from the tray menu: **Check for updates**). When the newest GitHub Release is higher than the installed version it asks "asaplimo just received an update. Would you like to update?" and **Update** opens the download page.
+
+To ship an update: raise `version` in `desktop/package.json` and `version.json`, push, then tag it (`git tag v1.3.0 && git push --tags`). The workflow builds the apps and the release makes the popup appear for everyone on an older version.

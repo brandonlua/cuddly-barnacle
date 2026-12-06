@@ -172,6 +172,7 @@ function buildTrayMenu() {
         tray.setContextMenu(buildTrayMenu());
       },
     },
+    { label: "Check for updates", click: () => checkForUpdate(true) },
     { type: "separator" },
     {
       label: "Quit",
@@ -302,6 +303,83 @@ ipcMain.handle("agent:run", (event, command) => {
   return job;
 });
 
+/* ---------- updates ---------- */
+
+const REPO = "brandonlua/cuddly-barnacle";
+let updateOpen = false;
+let lastOffered = "";
+
+function isNewer(a, b) {
+  const pa = String(a).replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+  const pb = String(b).replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+
+// Newest version: the latest GitHub release, or version.json on the site as a backup.
+async function latestVersion() {
+  try {
+    const r = await fetch("https://api.github.com/repos/" + REPO + "/releases/latest", {
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "asaplimo-desktop" },
+    });
+    if (r.ok) {
+      const j = await r.json();
+      if (j && typeof j.tag_name === "string" && /^v?\d+(\.\d+)*$/.test(j.tag_name)) return j.tag_name.replace(/^v/i, "");
+    }
+  } catch (e) {}
+  try {
+    const r = await fetch(HOME + "version.json?t=" + Date.now());
+    if (r.ok) {
+      const j = await r.json();
+      if (j && typeof j.version === "string" && /^\d+(\.\d+)*$/.test(j.version)) return j.version;
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function checkForUpdate(manual) {
+  if (updateOpen) return;
+  const latest = await latestVersion();
+  const have = app.getVersion();
+  if (!latest || !isNewer(latest, have)) {
+    if (manual) {
+      showWin();
+      await dialog.showMessageBox(win, {
+        type: "info",
+        title: "asaplimo",
+        message: latest ? "You're up to date." : "Couldn't check for updates.",
+        detail: latest ? "asaplimo " + have + " is the newest version." : "Check your internet connection and try again.",
+        buttons: ["OK"],
+        noLink: true,
+      });
+    }
+    return;
+  }
+  // don't nag again for the same version in one session unless asked
+  if (!manual && lastOffered === latest) return;
+  lastOffered = latest;
+  updateOpen = true;
+  try {
+    showWin();
+    const r = await dialog.showMessageBox(win, {
+      type: "question",
+      title: "asaplimo update",
+      message: "asaplimo just received an update.",
+      detail: "Version " + latest + " is available (you have " + have + ").\n\nWould you like to update?",
+      buttons: ["Update", "Not now"],
+      defaultId: 0,
+      cancelId: 1,
+      noLink: true,
+    });
+    if (r.response === 0) shell.openExternal(HOME + "download");
+  } finally {
+    updateOpen = false;
+  }
+}
+
 /* ---------- app lifecycle ---------- */
 
 app.on("second-instance", (e, argv) => {
@@ -324,4 +402,7 @@ app.whenReady().then(() => {
   if (first) handleDeepLink(first);
   createTray();
   create(startHidden && !first);
+  // look for an update shortly after start, then every 6 hours
+  setTimeout(() => checkForUpdate(false), 8000);
+  setInterval(() => checkForUpdate(false), 6 * 60 * 60 * 1000);
 });

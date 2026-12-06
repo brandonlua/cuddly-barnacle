@@ -53,6 +53,8 @@ jobs:
             desktop/dist/asaplimo-linux-x64.pacman
 
   release:
+    # Only tags become releases (the update popup reads the latest release tag).
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: [windows, linux]
     runs-on: ubuntu-latest
     steps:
@@ -63,7 +65,6 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          # Tag push -> release for that tag. Manual run -> rolling "latest-build" release.
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'latest-build' }}
-          name: ${{ github.ref_type == 'tag' && github.ref_name || 'Latest build' }}
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
           files: files/*
