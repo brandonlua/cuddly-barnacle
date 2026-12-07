@@ -1610,6 +1610,13 @@ async function init(){
       pollTokens();
     }
     if(!limited&&me.age)inp.focus();
-  }catch(e){if(e.message!=="auth")location.href="./"}
+  }catch(e){
+    if(e.message==="auth")return;
+    console.error(e);
+    const b=document.createElement("div");
+    b.style.cssText="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);color:var(--text);font:15px Inter,sans-serif;text-align:center;padding:24px";
+    b.textContent="Something went wrong loading asaplimo. Refresh the page to try again.";
+    document.body.appendChild(b);
+  }
 }
 init();
