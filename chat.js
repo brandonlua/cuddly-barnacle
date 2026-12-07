@@ -21,7 +21,6 @@ const PENCIL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
 const IC_EDIT='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
 const IC_TRASH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>';
 const LANGS=["Auto-detect","JavaScript","TypeScript","Python","HTML & CSS","Java","C#","C++","Go","Rust","PHP","Lua","Kotlin","Swift"];
-const TOPICS=["Java","C++","C","C#","Python","JavaScript","TypeScript","Rust","Go","Kotlin","Lua","SQL","HTML & CSS"];
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DOWS=["Mo","Tu","We","Th","Fr","Sa","Su"];
 const MICONS={Google:"icons/IOS_Google_icon.png",OpenAI:"icons/OpenAI-Emblem.png",Anthropic:"icons/claude-ai-circle-icon-on-a-transparent-background-free-png.png",Quando:"icons/logo.png"};
@@ -35,7 +34,7 @@ function iconFor(el,maker){
 }
 const TITLES={account:"Account",usage:"Usage",billing:"Tokens",appearance:"Appearance"};
 let me=null,premium=false,limited=false,limitUntil=0,ended=false,convId=null,convs=[],busy=false,models=[],cur="",img=null,packsLoaded=false;
-let mode="chat",lang="Auto-detect",topic="",view="home",calY=0,calM=0,calSel=null,calInit=false;
+let mode="chat",lang="Auto-detect",view="home",calY=0,calM=0,calSel=null,calInit=false;
 const tok=()=>{try{return localStorage.getItem(TK)}catch(e){return null}};
 const goSub=()=>{location.href=SUB};
 
@@ -625,14 +624,12 @@ function greet(){
   if(!me)return;
   const first=me.shown.split(" ")[0];
   if(mode==="code")$("hi").textContent="What are we building, "+first+"?";
-  else if(mode==="learn")$("hi").textContent=topic?"Let's learn "+topic+", "+first+".":"What do you want to learn, "+first+"?";
   else $("hi").textContent="Hi, "+first+". How can I help?";
 }
 function paintInput(){
   inp.readOnly=limited||ended;
   let ph="Message the agent...";
   if(mode==="code")ph="Describe what to build, or paste code...";
-  if(mode==="learn")ph=topic?"Answer, or ask anything about "+topic+"...":"Pick a topic above to start learning";
   inp.placeholder=ended?"This conversation was ended. Start a new chat.":limited?"You're out of usage. Resets in "+left()+".":ph;
   upd();
 }
@@ -644,7 +641,6 @@ function setEnded(v){
 const LV="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
 const LICON={"JavaScript":"javascript/javascript-original","TypeScript":"typescript/typescript-original","Python":"python/python-original","HTML & CSS":"html5/html5-original","Java":"java/java-original","C#":"csharp/csharp-original","C++":"cplusplus/cplusplus-original","C":"c/c-original","SQL":"mysql/mysql-original","Go":"go/go-original","Rust":"rust/rust-original","PHP":"php/php-original","Lua":"lua/lua-original","Kotlin":"kotlin/kotlin-original","Swift":"swift/swift-original"};
 const LAUTO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 8.2v7.6M18 10.2c0 4-6 3-11 6.3"/></svg>';
-const LBOOK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9v6"/></svg>';
 const LGEN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>';
 function langIcon(l,fallback){
   const s=document.createElement("span");
@@ -660,9 +656,8 @@ function langIcon(l,fallback){
   return s;
 }
 function buildPicker(){
-  const learn=mode==="learn";
-  const items=learn?TOPICS:LANGS;
-  const current=learn?topic:lang;
+  const items=LANGS;
+  const current=lang;
   $("lang-panel").innerHTML="";
   items.forEach(l=>{
     const b=document.createElement("button");
@@ -674,75 +669,38 @@ function buildPicker(){
     b.appendChild(tx);
     b.onclick=()=>{
       $("lang-panel").hidden=true;
-      if(learn)pickTopic(l);
-      else{lang=l;paintPicker()}
+      lang=l;paintPicker();
     };
     $("lang-panel").appendChild(b);
   });
 }
 function paintPicker(){
-  const learn=mode==="learn";
-  $("langn").textContent=learn?(topic||"Choose topic"):lang;
-  const n=learn?langIcon(topic,LBOOK):langIcon(lang);
+  $("langn").textContent=lang;
+  const n=langIcon(lang);
   n.id="lico";
   $("lico").replaceWith(n);
   buildPicker();
 }
-function buildTopicGrid(){
-  const g=$("topics");
-  g.innerHTML="";
-  TOPICS.forEach(t=>{
-    const b=document.createElement("button");
-    b.type="button";
-    b.className="tbtn";
-    b.appendChild(langIcon(t,LBOOK));
-    const tx=document.createElement("span");
-    tx.textContent=t;
-    b.appendChild(tx);
-    b.onclick=()=>pickTopic(t);
-    g.appendChild(b);
-  });
-}
-function pickTopic(t){
-  if(window.Learn){Learn.pick(t);return}
-  if(t===topic&&convId)return;
-  startLearn(t);
-}
-function startLearn(t){
-  reset();
-  topic=t;
-  paintPicker();
-  greet();
-  paintInput();
-  inp.value="I want to learn "+t+". Start from the basics.";
-  send();
-}
 function paintMode(){
   $("md-chat").classList.toggle("on",mode==="chat");
   $("md-code").classList.toggle("on",mode==="code");
-  $("md-learn").classList.toggle("on",mode==="learn");
   $("lwrap").hidden=mode==="chat";
-  $("topics").hidden=mode!=="learn";
   paintPicker();
   greet();
   paintInput();
-  if(window.Learn)Learn.sync(mode);
 }
 function setMode(m){
   if(m===mode)return;
   mode=m;
-  topic="";
   paintMode();
   reset();
 }
 $("md-chat").onclick=()=>setMode("chat");
 $("md-code").onclick=()=>{if(!premium){goSub();return}setMode("code")};
-$("md-learn").onclick=()=>setMode("learn");
 $("lang").onclick=e=>{e.stopPropagation();$("lang-panel").hidden=!$("lang-panel").hidden};
 
 function reset(){
   convId=null;
-  if(mode==="learn"){topic="";paintPicker();greet();paintInput();if(window.Learn)Learn.sync(mode)}
   $("thread").innerHTML="";
   $("hello").hidden=false;
   setEnded(false);
@@ -815,7 +773,7 @@ function groupOf(t){
   return "Older";
 }
 function dayKey(t){const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
-function modeOf(c){return c.mode==="code"?"code":c.mode==="learn"?"learn":"chat"}
+function modeOf(c){return c.mode==="code"?"code":"chat"}
 
 /* chat rows: three dots menu */
 let menuEl=null,listAll=false;
@@ -959,7 +917,7 @@ function renderList(){
   if(!n){
     const e=document.createElement("div");
     e.className="cempty";
-    e.textContent=q?"No chats found.":(mode==="code"?"No code chats yet.":mode==="learn"?"No lessons yet.":"No chats yet.");
+    e.textContent=q?"No chats found.":(mode==="code"?"No code chats yet.":"No chats yet.");
     $("list").appendChild(e);
   }
 }
@@ -970,7 +928,6 @@ async function openConv(id){
   convId=c.id;
   const m=modeOf(c);
   mode=m;
-  topic=m==="learn"?(c.topic||""):"";
   paintMode();
   closePanel();
   $("thread").innerHTML="";
@@ -1105,7 +1062,6 @@ function applyMe(){
   $("trainopt").checked=!!me.trainOptIn;
   greet();
   applyUsage();
-  if(window.Learn&&mode==="learn")Learn.sync(mode);
   if(!me.age)showAge();
 }
 async function refreshMe(){
@@ -1247,7 +1203,7 @@ function paintEffort(){
 }
 async function loadModels(){
   const r=await api("/api/models"),d=await r.json();
-  models=d.models||[];cur=d.current;
+  models=(d.models||[]).filter(x=>x.id.indexOf("local:")!==0||hasLocal());cur=d.current;
   const m=models.find(x=>x.id===cur);
   $("mname").textContent=m?m.label+(cur==="quando-0.2"?" \u00b7 "+effortLabel():""):"Model";
   iconFor($("micon"),m&&m.maker);
@@ -1444,6 +1400,18 @@ async function puterChatEff(pm,lead){
     return await puter.ai.chat.apply(puter.ai,lead.concat([o]));
   }
 }
+function hasLocal(){return !!(window.asaplimoDesktop&&window.asaplimoDesktop.local)}
+async function runLocal(text,sent){
+  const prep=await api("/api/puter-prepare",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,conversationId:convId,language:mode==="code"?lang:"",effort:effOf()})});
+  if(!prep.ok)return prep;
+  const p=await prep.json();
+  const res=await window.asaplimoDesktop.local.chat(p.system,p.messages,text);
+  if(res.status!=="ok"){
+    add("assistant",res.status==="cancelled"?res.message:"Local model error: "+res.message);
+    return null;
+  }
+  return api("/api/puter-commit",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,message:text,reply:res.text||"No response.",thinking:null,hadImage:false,conversationId:convId})});
+}
 async function runPuter(text,sent){
   const prep=await api("/api/puter-prepare",{method:"POST",headers:JSONH,body:JSON.stringify({model:cur,conversationId:convId,language:mode==="code"?lang:"",effort:effOf()})});
   if(!prep.ok)return prep;
@@ -1541,12 +1509,13 @@ async function runQuando(text,sent,live){
 async function send(over){
   if(ended)return;
   if(limited){showLimit();return}
-  if(mode==="learn"&&!topic){$("lang-panel").hidden=false;return}
   const redo=typeof over==="string";
   let text=(redo?over:inp.value).trim();
   if((!text&&!img&&!pend.length)||busy)return;
   const useQuando=cur==="quando-0.2";
+  const useLocal=typeof cur==="string"&&cur.indexOf("local:")===0;
   const usePuter=useQuando||(typeof cur==="string"&&cur.indexOf("puter:")===0);
+  if(useLocal&&!hasLocal()){add("assistant","The local model only runs in the asaplimo desktop app.");return}
   if(usePuter){
     try{
       if(typeof puter==="undefined")throw new Error("puter_missing");
@@ -1573,13 +1542,16 @@ async function send(over){
   const live=useQuando?liveSteps(t):null;
   try{
     if(!convId){
-      const r=await api("/api/conversations",{method:"POST",headers:JSONH,body:JSON.stringify({mode,topic:mode==="learn"?topic:""})});
+      const r=await api("/api/conversations",{method:"POST",headers:JSONH,body:JSON.stringify({mode})});
       if(r.status===402){t.remove();um.remove();goSub();return}
       convId=(await r.json()).id;
     }
     let r;
     if(useQuando){
       r=await runQuando(text||"Describe this image.",sent,live);
+    }else if(useLocal){
+      r=await runLocal(text||"Describe this image.",sent);
+      if(!r){t.remove();busy=false;um.remove();upd();return}
     }else if(usePuter){
       r=await runPuter(text||"Describe this image.",sent);
     }else{

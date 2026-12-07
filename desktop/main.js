@@ -3,6 +3,7 @@ const path = require("path");
 const fs = require("fs");
 const os = require("os");
 const { exec } = require("child_process");
+const local = require("./local-model");
 
 const HOME = "https://gbubemi.uk/";
 const API = "https://frosty-moon-2b57.oakambe24fi.workers.dev";
@@ -47,8 +48,6 @@ let tray = null;
 let quitting = false;
 let pendingToken = null;
 const startHidden = process.argv.includes("--hidden");
-
-/* ---------- window ---------- */
 
 function showWin() {
   if (!win) {
@@ -100,7 +99,6 @@ function create(hidden) {
   win.loadURL(pendingToken ? HOME + "?token=" + pendingToken : HOME);
   pendingToken = null;
 
-  // closing the window keeps the app running in the tray
   win.on("close", (e) => {
     if (!quitting) {
       e.preventDefault();
@@ -134,8 +132,6 @@ function create(hidden) {
   });
 }
 
-/* ---------- start with login ---------- */
-
 const AUTOSTART_FILE = path.join(os.homedir(), ".config", "autostart", "asaplimo.desktop");
 
 function autostartOn() {
@@ -161,8 +157,6 @@ function setAutostart(on) {
     app.setLoginItemSettings({ openAtLogin: on, args: ["--hidden"] });
   }
 }
-
-/* ---------- tray ---------- */
 
 function buildTrayMenu() {
   return Menu.buildFromTemplate([
@@ -198,8 +192,6 @@ function createTray() {
   } catch (e) {}
 }
 
-/* ---------- AI command approval + execution ---------- */
-
 const ALLOW_FILE = path.join(app.getPath("userData"), "agent-allow.json");
 let allowList = new Set();
 try {
@@ -211,9 +203,8 @@ function saveAllow() {
   } catch (e) {}
 }
 
-// "Always allow" for a whole program is only offered for these harmless read-only ones
 const SAFE_PROGRAMS = new Set(["ls", "pwd", "whoami", "date", "uname", "uptime", "df", "free", "hostname", "id", "echo"]);
-// these can run anything, so they are never remembered
+
 const NEVER_ALWAYS = new Set([
   "sh", "bash", "zsh", "fish", "dash", "ksh", "csh", "tcsh", "sudo", "su", "doas", "env", "eval", "exec",
   "xargs", "find", "nohup", "powershell", "pwsh", "cmd", "python", "python3", "node", "perl", "ruby", "php",
@@ -301,13 +292,55 @@ async function handleRun(command) {
 
 ipcMain.handle("agent:run", (event, command) => {
   if (!trusted(event)) return { status: "error", exitCode: "", output: "Not allowed from this page." };
-  // one approval dialog at a time
+
   const job = chain.then(() => handleRun(command));
   chain = job.catch(() => {});
   return job;
 });
 
-/* ---------- updates ---------- */
+let downloading = null;
+
+async function ensureLocal(id) {
+  if (local.installed(id)) return true;
+  if (downloading) return downloading;
+  showWin();
+  const r = await dialog.showMessageBox(win, {
+    type: "question",
+    title: "asaplimo",
+    message: "Download the local model?",
+    detail: "It runs fully on your computer's GPU and needs a one-time download (" + local.MODELS[id].sizeLabel + ").",
+    buttons: ["Cancel", "Download"],
+    defaultId: 1,
+    cancelId: 0,
+    noLink: true,
+  });
+  if (r.response !== 1) return false;
+  downloading = local
+    .download(id, (f) => { if (win) win.setProgressBar(f); })
+    .then(() => true)
+    .finally(() => {
+      downloading = null;
+      if (win) win.setProgressBar(-1);
+    });
+  return downloading;
+}
+
+ipcMain.handle("local:status", (event) => {
+  if (!trusted(event)) return { installed: false };
+  return { installed: local.installed(local.DEFAULT_ID), downloading: !!downloading };
+});
+
+ipcMain.handle("local:chat", async (event, system, messages, user) => {
+  if (!trusted(event)) return { status: "error", message: "Not allowed from this page." };
+  try {
+    const id = local.DEFAULT_ID;
+    if (!(await ensureLocal(id))) return { status: "cancelled", message: "Model download was cancelled." };
+    const text = await local.chat(id, system, Array.isArray(messages) ? messages : [], user);
+    return { status: "ok", text };
+  } catch (e) {
+    return { status: "error", message: String((e && e.message) || e).slice(0, 500) };
+  }
+});
 
 const REPO = "brandonlua/cuddly-barnacle";
 let updateOpen = false;
@@ -323,7 +356,6 @@ function isNewer(a, b) {
   return false;
 }
 
-// Newest version: the latest GitHub release, or version.json on the site as a backup.
 async function latestVersion() {
   try {
     const r = await fetch("https://api.github.com/repos/" + REPO + "/releases/latest", {
@@ -362,7 +394,7 @@ async function checkForUpdate(manual) {
     }
     return;
   }
-  // don't nag again for the same version in one session unless asked
+
   if (!manual && lastOffered === latest) return;
   lastOffered = latest;
   updateOpen = true;
@@ -384,8 +416,6 @@ async function checkForUpdate(manual) {
   }
 }
 
-/* ---------- app lifecycle ---------- */
-
 app.on("second-instance", (e, argv) => {
   const link = argv.find((a) => a.startsWith(SCHEME + "://"));
   if (link) handleDeepLink(link);
@@ -398,7 +428,7 @@ app.on("open-url", (e, link) => {
 app.on("before-quit", () => {
   quitting = true;
 });
-// keep running in the tray when the window is closed
+
 app.on("window-all-closed", () => {});
 app.on("activate", showWin);
 
@@ -407,7 +437,7 @@ app.whenReady().then(() => {
   if (first) handleDeepLink(first);
   createTray();
   create(startHidden && !first);
-  // look for an update shortly after start, then every 6 hours
+
   setTimeout(() => checkForUpdate(false), 8000);
   setInterval(() => checkForUpdate(false), 6 * 60 * 60 * 1000);
 });

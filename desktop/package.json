@@ -34,6 +34,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "local-model.js",
       "build/icon.png"
     ],
     "directories": {
@@ -67,9 +68,16 @@
         "dmg"
       ],
       "artifactName": "asaplimo-mac-${arch}.${ext}"
-    }
+    },
+    "asarUnpack": [
+      "node_modules/node-llama-cpp/**",
+      "node_modules/@node-llama-cpp/**"
+    ]
   },
   "allowScripts": {
     "electron@33.4.11": true
+  },
+  "dependencies": {
+    "node-llama-cpp": "^3.0.0"
   }
 }

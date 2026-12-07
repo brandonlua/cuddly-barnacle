@@ -3,6 +3,10 @@ const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("asaplimoDesktop", {
   run: (command) => ipcRenderer.invoke("agent:run", String(command)),
   platform: process.platform,
+  local: {
+    status: () => ipcRenderer.invoke("local:status"),
+    chat: (system, messages, user) => ipcRenderer.invoke("local:chat", String(system), messages, String(user)),
+  },
 });
 
 window.addEventListener("DOMContentLoaded", () => {
