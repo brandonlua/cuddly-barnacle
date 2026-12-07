@@ -1600,7 +1600,6 @@ async function init(){
   try{
     await refreshMe();
     theme(document.documentElement.getAttribute("data-theme")||"light");
-    buildTopicGrid();
     paintThink();
     paintMode();
     $("app").classList.add("on");
