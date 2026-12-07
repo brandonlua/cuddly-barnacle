@@ -34,7 +34,7 @@ function iconFor(el,maker){
   el.src=p;
 }
 const TITLES={account:"Account",usage:"Usage",billing:"Tokens",appearance:"Appearance"};
-let me=null,premium=false,limited=false,limitUntil=0,ended=false,convId=null,convs=[],busy=false,models=[],cur="",img=null,imgPrev=null,packsLoaded=false;
+let me=null,premium=false,limited=false,limitUntil=0,ended=false,convId=null,convs=[],busy=false,models=[],cur="",img=null,packsLoaded=false;
 let mode="chat",lang="Auto-detect",topic="",view="home",calY=0,calM=0,calSel=null,calInit=false;
 const tok=()=>{try{return localStorage.getItem(TK)}catch(e){return null}};
 const goSub=()=>{location.href=SUB};
@@ -1101,6 +1101,8 @@ function applyMe(){
   $("code-tag").hidden=premium;
   $("payarea").hidden=premium;
   $("paid").hidden=!premium;
+  $("traincard").hidden=!premium;
+  $("trainopt").checked=!!me.trainOptIn;
   greet();
   applyUsage();
   if(window.Learn&&mode==="learn")Learn.sync(mode);
@@ -1122,6 +1124,15 @@ async function saveProfile(p){
   if(r.ok){const d=await r.json();me.displayName=d.displayName;me.avatarUrl=d.avatarUrl;applyMe()}
 }
 $("fname").onchange=()=>saveProfile({displayName:$("fname").value});
+$("trainopt").onchange=async()=>{
+  const el=$("trainopt"),want=el.checked;
+  el.disabled=true;
+  try{
+    const r=await api("/api/training-optin",{method:"POST",headers:JSONH,body:JSON.stringify({optIn:want})});
+    if(r.ok)me.trainOptIn=want;else el.checked=!want;
+  }catch(e){el.checked=!want}
+  el.disabled=false;
+};
 $("bigav").onclick=()=>$("photo").click();
 $("photo").onchange=e=>{
   const f=e.target.files[0];
@@ -1377,7 +1388,7 @@ function takeText(f){
 function takeImage(f){
   if(!f||f.size>8e6)return;
   const rd=new FileReader();
-  rd.onload=()=>{img={mimeType:f.type,data:String(rd.result).split(",")[1]};imgPrev=String(rd.result);$("chipimg").src=imgPrev;$("chipn").textContent=f.name;$("chip").hidden=false;upd()};
+  rd.onload=()=>{img={mimeType:f.type,data:String(rd.result).split(",")[1]};$("chipn").textContent=f.name;$("chip").hidden=false;upd()};
   rd.readAsDataURL(f);
 }
 function takeFile(f){
@@ -1412,7 +1423,7 @@ window.addEventListener("drop",e=>{
   Array.from(e.dataTransfer.files).forEach(takeFile);
 });
 
-function clearImg(){img=null;imgPrev=null;$("chipimg").removeAttribute("src");$("chip").hidden=true}
+function clearImg(){img=null;$("chip").hidden=true}
 $("chipx").onclick=()=>{clearImg();upd()};
 
 function puterText(res){
@@ -1552,14 +1563,6 @@ async function send(over){
   busy=true;
   const um=add("user",text||"(image)",null,clock(new Date()));
   const sent=redo?null:img;
-  if(!redo&&imgPrev){
-    const im=document.createElement("img");
-    im.className="msgimg";
-    im.alt="";
-    im.src=imgPrev;
-    um.insertBefore(im,um.firstChild);
-    if(!text){const ub=um.querySelector(".ub");if(ub)ub.remove()}
-  }
   if(!redo){
     if(vdoc&&vdoc.title==="Pasted text")closePanel();
     pend=[];$("pchips").innerHTML="";drawPend();
