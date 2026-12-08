@@ -443,7 +443,6 @@ document.addEventListener("keydown",e=>{
   }
 });
 
-/* pasted text popup */
 function openPaste(i,card){
   const d=docs[i];
   if(!d)return;
@@ -473,7 +472,6 @@ function editMsg(m){
   grow();upd();inp.focus();
 }
 
-/* code side panel */
 let vdoc=null,vmode="preview",vtabs=[];
 function previewable(d){return WEBEXT.includes(d.ext)||d.ext==="md"||d.ext==="markdown"}
 const HLX=["java","js","mjs","ts","jsx","tsx","py","c","cpp","h","cs","go","rs","kt","lua","swift","php","json","sh","rb"];
@@ -817,7 +815,6 @@ function groupOf(t){
 function dayKey(t){const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
 function modeOf(c){return c.mode==="code"?"code":c.mode==="learn"?"learn":"chat"}
 
-/* chat rows: three dots menu */
 let menuEl=null,listAll=false;
 const LISTMAX=8;
 function closeCmenu(){if(menuEl){menuEl.remove();menuEl=null}}
@@ -1204,7 +1201,6 @@ let effort="medium";
 try{const e=localStorage.getItem("asaplimo_effort");if(EFFORTS.some(x=>x[0]===e))effort=e}catch(e){}
 const STDEFF=["low","medium","high"];
 const isQ=()=>cur==="quando-0.2";
-// Normal models only have Low / Medium / High; Extra and Max count as High there.
 const effOf=()=>STDEFF.indexOf(effort)>=0?effort:"high";
 const effortLabel=()=>{const id=isQ()?effort:effOf();return (EFFORTS.find(x=>x[0]===id)||EFFORTS[1])[1]};
 function paintEffort(){
@@ -1538,6 +1534,7 @@ async function send(over){
   const usePuter=useQuando||(typeof cur==="string"&&cur.indexOf("puter:")===0);
   if(usePuter){
     try{
+      for(let i=0;i<40&&typeof puter==="undefined";i++)await new Promise(r=>setTimeout(r,250));
       if(typeof puter==="undefined")throw new Error("puter_missing");
       if(!puter.auth.isSignedIn())await puter.auth.signIn();
     }catch(e){
@@ -1614,20 +1611,29 @@ async function send(over){
 
 async function init(){
   if(!tok()){location.href="./";return}
+  $("app").classList.add("on");
   try{
-    await refreshMe();
-    theme(document.documentElement.getAttribute("data-theme")||"light");
-    buildTopicGrid();
-    paintThink();
-    paintMode();
-    $("app").classList.add("on");
-    loadConvs();loadModels();
-    if(new URLSearchParams(location.search).get("tokens")==="success"){
-      history.replaceState(null,"",location.pathname);
-      openSettings("billing");
-      pollTokens();
-    }
-    if(!limited&&me.age)inp.focus();
-  }catch(e){if(e.message!=="auth")location.href="./"}
+    await Promise.race([refreshMe(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("slow")),15000))]);
+  }catch(e){
+    if(e.message==="auth")return;
+    $("hello").hidden=false;
+    $("hi").textContent="Can't reach the server. Retrying...";
+    setTimeout(init,4000);
+    return;
+  }
+  if(!me)return;
+  const step=f=>{try{f()}catch(e){console.error(e)}};
+  step(()=>theme(document.documentElement.getAttribute("data-theme")||"light"));
+  step(buildTopicGrid);
+  step(paintThink);
+  step(paintMode);
+  loadConvs().catch(()=>{});
+  loadModels().catch(()=>{});
+  if(new URLSearchParams(location.search).get("tokens")==="success"){
+    history.replaceState(null,"",location.pathname);
+    openSettings("billing");
+    pollTokens();
+  }
+  if(!limited&&me.age)inp.focus();
 }
 init();
